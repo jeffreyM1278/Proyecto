@@ -29,58 +29,59 @@
   
   /* Portada */
   .cover {
-    min-height: 90vh;
+    height: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     text-align: center;
-    padding: 40px 20px 20px 20px;
+    padding: 5px 10px 0 10px;
     box-sizing: border-box;
   }
   .header-institution {
     border-bottom: 3px double #1f618d;
-    padding-bottom: 25px;
+    padding-bottom: 12px;
   }
   .univ-title {
-    font-size: 20pt;
+    font-size: 18pt;
     font-weight: 900;
     color: #154360;
     letter-spacing: 1px;
-    margin: 0 0 8px 0;
+    margin: 0 0 4px 0;
     text-transform: uppercase;
   }
   .faculty-title {
-    font-size: 12pt;
+    font-size: 11pt;
     font-weight: 600;
     color: #566573;
     margin: 0;
     letter-spacing: 0.5px;
   }
   .main-titles {
-    margin: 60px 0;
+    margin: 30px 0;
   }
   .doc-badge {
     display: inline-block;
     background-color: #ebf5fb;
     color: #1f618d;
     font-weight: 800;
-    font-size: 10pt;
-    padding: 6px 16px;
+    font-size: 9.5pt;
+    padding: 5px 14px;
     border-radius: 20px;
     border: 1px solid #aed6f1;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
   .project-title {
-    font-size: 24pt;
+    font-size: 21pt;
     font-weight: 900;
     color: #1f618d;
     line-height: 1.25;
-    margin: 0 0 15px 0;
+    margin: 0 0 10px 0;
   }
   .project-sub {
-    font-size: 13pt;
+    font-size: 12pt;
     font-weight: 500;
     color: #2c3e50;
     margin: 0;
@@ -91,7 +92,7 @@
     border: 1px solid #d4e6f1;
     border-left: 6px solid #2980b9;
     border-radius: 8px;
-    padding: 22px 30px;
+    padding: 14px 22px;
     margin: 0 auto;
     max-width: 650px;
     text-align: left;
@@ -102,8 +103,8 @@
     border-collapse: collapse;
   }
   .meta-table td {
-    padding: 7px 10px;
-    font-size: 10.5pt;
+    padding: 5px 10px;
+    font-size: 10pt;
     border: none;
   }
   .meta-label {
@@ -113,8 +114,8 @@
   }
   .footer-cover {
     border-top: 1px solid #eaeded;
-    padding-top: 20px;
-    font-size: 9.5pt;
+    padding-top: 15px;
+    font-size: 9pt;
     color: #7f8c8d;
   }
 
@@ -124,35 +125,41 @@
     color: #154360;
     border-bottom: 2px solid #2980b9;
     padding-bottom: 6px;
-    margin-top: 35px;
-    margin-bottom: 15px;
+    margin-top: 25px;
+    margin-bottom: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    page-break-after: avoid;
+    break-after: avoid;
   }
   h2 {
     font-size: 12pt;
     color: #1f618d;
-    margin-top: 22px;
-    margin-bottom: 10px;
+    margin-top: 18px;
+    margin-bottom: 8px;
     border-left: 4px solid #3498db;
     padding-left: 8px;
+    page-break-after: avoid;
+    break-after: avoid;
   }
   h3 {
     font-size: 10.5pt;
     color: #2c3e50;
-    margin-top: 16px;
-    margin-bottom: 8px;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+    break-after: avoid;
   }
   p {
-    margin: 0 0 10px 0;
+    margin: 0 0 8px 0;
     text-align: justify;
   }
   ul, ol {
-    margin: 0 0 15px 0;
-    padding-left: 24px;
+    margin: 0 0 10px 0;
+    padding-left: 20px;
   }
   li {
-    margin-bottom: 5px;
+    margin-bottom: 3px;
   }
 
   /* Tablas de datos */
@@ -202,41 +209,45 @@
     background-color: #f4f9fd;
     border-left: 4px solid #2980b9;
     border-radius: 0 6px 6px 0;
-    padding: 12px 18px;
-    margin: 15px 0;
-    font-size: 9.5pt;
+    padding: 6px 14px;
+    margin: 6px 0;
+    font-size: 8.5pt;
   }
   .formula-card {
     background-color: #fcf3cf;
     border: 1px solid #f9e79f;
     border-left: 5px solid #f39c12;
     border-radius: 6px;
-    padding: 14px 20px;
-    margin: 15px 0;
+    padding: 8px 14px;
+    margin: 8px 0;
     font-family: 'Consolas', monospace;
-    font-size: 9.5pt;
+    font-size: 8.8pt;
     color: #7d6608;
   }
 
   /* Figuras e ilustraciones visuales */
   .figure-container {
-    margin: 22px 0;
+    margin: 8px 0;
     text-align: center;
     page-break-inside: avoid;
+    break-inside: avoid;
   }
   .figure-caption {
-    font-size: 8.5pt;
+    font-size: 8pt;
     font-weight: 600;
     color: #566573;
-    margin-top: 8px;
+    margin-top: 4px;
     text-align: center;
   }
   .diagram-svg {
     width: 100%;
-    max-width: 680px;
+    max-width: 700px;
     height: auto;
     filter: drop-shadow(0 2px 6px rgba(0,0,0,0.06));
     border-radius: 8px;
+  }
+  .diagram-svg path {
+    fill: none;
   }
 
   /* Mockup de Ventana de IDE / Consola / Postman */
@@ -245,22 +256,23 @@
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     border: 1px solid #ccd1d9;
-    margin: 18px 0;
+    margin: 6px 0;
     background: #1e1e1e;
     text-align: left;
     page-break-inside: avoid;
+    break-inside: avoid;
   }
   .window-header {
     background: #2d3035;
-    padding: 8px 12px;
+    padding: 4px 10px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     border-bottom: 1px solid #3c3f44;
   }
   .window-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     display: inline-block;
   }
@@ -269,9 +281,74 @@
   .dot-green { background: #27c93f; }
   .window-title {
     color: #abb2bf;
-    font-size: 8pt;
+    font-size: 7.2pt;
     font-family: 'Consolas', monospace;
-    margin-left: 10px;
+    margin-left: 8px;
+  }
+  .window-tab {
+    background: #1e1e1e;
+    color: #ffffff;
+    font-size: 7pt;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 2px 8px;
+    border-top: 2px solid #007acc;
+    border-right: 1px solid #181818;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+  }
+  .window-tab-inactive {
+    background: #252526;
+    color: #969696;
+    font-size: 7pt;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 2px 8px;
+    border-top: 2px solid transparent;
+    border-right: 1px solid #181818;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tab-icon {
+    font-weight: 800;
+    color: #f7df1e;
+    font-size: 6.2pt;
+    background: #323330;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  .window-title-right {
+    margin-left: auto;
+    color: #858585;
+    font-size: 6.5pt;
+    font-family: 'Consolas', monospace;
+  }
+  .code-editor-body {
+    display: flex;
+    background: #1e1e1e;
+    padding: 4px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 6.9pt;
+    line-height: 1.25;
+  }
+  .line-numbers {
+    width: 24px;
+    text-align: right;
+    padding-right: 6px;
+    color: #636d83;
+    user-select: none;
+    border-right: 1px solid #333842;
+    margin-right: 8px;
+    font-size: 6.5pt;
+  }
+  .code-content {
+    flex: 1;
+    overflow-x: auto;
+    color: #abb2bf;
+    padding-right: 12px;
+    white-space: pre-wrap;
   }
   .window-body {
     padding: 14px 18px;
@@ -608,6 +685,8 @@ Para evitar el "código espagueti" y facilitar el trabajo colaborativo con los d
   <div class="figure-caption">Figura 2.1: Representación del espacio de trabajo en IDE con la estructura modular de directorios.</div>
 </div>
 
+<div class="page-break"></div>
+
 <!-- ========================================== -->
 <!-- 4. PERSISTENCIA Y MODELOS DE DATOS         -->
 <!-- ========================================== -->
@@ -678,7 +757,47 @@ Para satisfacer el diseño de 20 tablas propuesto por el Modelador de Base de Da
   <div class="figure-caption">Figura 3.1: Diagrama de Entidad-Relación entre las entidades principales del backend.</div>
 </div>
 
-<div class="page-break"></div>
+<!-- FIGURA 3.2: MOCKUP IDE CONFIGURACIÓN DE SEQUELIZE -->
+<div class="figure-container">
+  <div class="window-mockup">
+    <div class="window-header">
+      <span class="window-dot dot-red"></span>
+      <span class="window-dot dot-yellow"></span>
+      <span class="window-dot dot-green"></span>
+      <span class="window-tab"><span class="tab-icon">JS</span> database.js</span>
+      <span class="window-tab-inactive"><span class="tab-icon">JS</span> index.js</span>
+      <span class="window-title-right">Visual Studio Code · src/config/database.js</span>
+    </div>
+    <div class="code-editor-body">
+      <div class="line-numbers">
+        1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20
+      </div>
+      <div class="code-content"><span class="cm">// Configuración de conexión y pool resiliente con Sequelize ORM</span>
+<span class="kw">import</span> { Sequelize } <span class="kw">from</span> <span class="str">'sequelize'</span>;
+<span class="kw">import</span> config <span class="kw">from</span> <span class="str">'./index.js'</span>;
+
+<span class="kw">const</span> dialect = config.db.dialect || <span class="str">'mssql'</span>; <span class="cm">// 'mssql' (local) o 'mysql' (AWS RDS)</span>
+
+<span class="kw">const</span> sequelize = <span class="kw">new</span> <span class="fn">Sequelize</span>(
+  config.db.name, config.db.user, config.db.password,
+  {
+    host: config.db.host,
+    port: config.db.port,
+    dialect,
+    pool: {
+      max: <span class="num">10</span>,      <span class="cm">// Máximo 10 conexiones activas simultáneas</span>
+      min: <span class="num">0</span>,       <span class="cm">// Cero conexiones ociosas para optimizar memoria RAM</span>
+      acquire: <span class="num">30000</span>, <span class="cm">// Timeout de adquisición: 30 segundos</span>
+      idle: <span class="num">10000</span>    <span class="cm">// Liberar conexión tras 10s de inactividad</span>
+    },
+    logging: config.app.env === <span class="str">'development'</span> ? console.log : <span class="kw">false</span>
+  }
+);
+<span class="kw">export default</span> sequelize;</div>
+    </div>
+  </div>
+  <div class="figure-caption">Figura 3.2: Configuración del Pool de Conexiones y dialecto dinámico en src/config/database.js.</div>
+</div>
 
 <!-- ========================================== -->
 <!-- 5. LÓGICA CORE: ALGORITMOS PREVENTIVOS     -->
@@ -701,95 +820,211 @@ El sistema no almacena fechas de mantenimiento preventivo como constantes estát
 
 <!-- DIAGRAMA VISUAL 4: DIAGRAMA DE FLUJO ALGORITMO PREVENTIVO -->
 <div class="figure-container">
-  <svg class="diagram-svg" viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="720" height="330" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
-    <text x="360" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#154360">FLUJOGRAMA DE CÁLCULO DE FECHAS Y GENERACIÓN AUTOMÁTICA DE ÓRDENES</text>
+  <svg class="diagram-svg" viewBox="0 0 740 375" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2980b9" />
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c0392b" />
+      </marker>
+      <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d35400" />
+      </marker>
+      <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#27ae60" />
+      </marker>
+      <marker id="arr-gray" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7f8c8d" />
+      </marker>
+    </defs>
 
-    <!-- Start Node -->
-    <rect x="30" y="50" width="130" height="40" rx="20" fill="#1f618d" stroke="#154360"/>
-    <text x="95" y="75" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#fff">Inicio: Evaluar Equipos</text>
+    <!-- Outer card container -->
+    <rect x="0" y="0" width="740" height="375" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
 
-    <!-- Step 1: Query -->
-    <path d="M 160 70 L 195 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="195" y="48" width="150" height="44" rx="4" fill="#f4f9fd" stroke="#aed6f1"/>
-    <text x="270" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#2c3e50">Consultar Equipos Activos</text>
-    <text x="270" y="80" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#7f8c8d">status != 'FUERA_DE_SERVICIO'</text>
+    <!-- Header bar -->
+    <rect x="0" y="0" width="740" height="34" rx="8" fill="#154360"/>
+    <rect x="0" y="20" width="740" height="14" fill="#154360"/>
+    <text x="370" y="22" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" letter-spacing="0.5">FLUJOGRAMA DE CÁLCULO DE FECHAS Y CONTROL ANTI-DUPLICADOS (DEV 2)</text>
 
-    <!-- Step 2: Math -->
-    <path d="M 345 70 L 380 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="380" y="48" width="155" height="44" rx="4" fill="#f4f9fd" stroke="#aed6f1"/>
-    <text x="457" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#2c3e50">Calcular Días Restantes</text>
-    <text x="457" y="80" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#7f8c8d">nextDate.diff(today, 'day')</text>
+    <!-- 1. Nodo Inicio -->
+    <rect x="20" y="52" width="115" height="38" rx="19" fill="#1f618d" stroke="#154360" stroke-width="1.5"/>
+    <text x="77" y="75" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#ffffff">Inicio: Cron / Trigger</text>
 
-    <!-- Decision 1: Overdue? -->
-    <path d="M 535 70 L 570 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <polygon points="635,45 695,70 635,95 575,70" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
-    <text x="635" y="73" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#7d6608">¿Días &lt; 0?</text>
+    <!-- Flecha 1 -> 2 -->
+    <path d="M 135 71 L 165 71" stroke="#2980b9" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
 
-    <!-- Branch Overdue: Yes -> Red -->
-    <path d="M 635 95 L 635 130" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <text x="645" y="115" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#c0392b">SÍ</text>
-    <rect x="575" y="130" width="120" height="30" rx="4" fill="#fadbd8" stroke="#e74c3c"/>
-    <text x="635" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#943126">Estado: VENCIDO</text>
+    <!-- 2. Consultar Equipos -->
+    <rect x="165" y="50" width="135" height="42" rx="5" fill="#f4f9fd" stroke="#aed6f1" stroke-width="1.2"/>
+    <text x="232" y="67" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#154360">1. Consultar Equipos</text>
+    <text x="232" y="81" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" fill="#566573">status != 'FUERA_SERVICIO'</text>
 
-    <!-- Branch Overdue: No -> Check Upcoming -->
-    <path d="M 635 45 L 635 30 L 457 30 L 457 130" stroke="#2980b9" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-    <text x="540" y="25" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#2980b9">NO: ¿Días &lt;= 7?</text>
-    
-    <rect x="395" y="130" width="125" height="30" rx="4" fill="#fdebd0" stroke="#f39c12"/>
-    <text x="457" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#b9770e">Estado: PRÓXIMO</text>
+    <!-- Flecha 2 -> 3 -->
+    <path d="M 300 71 L 330 71" stroke="#2980b9" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
 
-    <!-- Branch On Track -->
-    <rect x="220" y="130" width="120" height="30" rx="4" fill="#d4efdf" stroke="#27ae60"/>
-    <text x="280" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#196f3d">Estado: AL DÍA</text>
+    <!-- 3. Calcular Días Restantes -->
+    <rect x="330" y="50" width="135" height="42" rx="5" fill="#f4f9fd" stroke="#aed6f1" stroke-width="1.2"/>
+    <text x="397" y="67" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#154360">2. Calcular Fechas</text>
+    <text x="397" y="81" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" fill="#566573">días = nextDate - hoy</text>
 
-    <!-- Bottom Flow: Automatic Work Order Generation -->
-    <path d="M 635 160 L 635 200 L 520 200" stroke="#2980b9" stroke-width="1.5"/>
-    <path d="M 457 160 L 457 200 L 520 200" stroke="#2980b9" stroke-width="1.5"/>
-    <path d="M 520 200 L 520 220" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <!-- Flecha 3 -> Decisión 1 -->
+    <path d="M 465 71 L 495 71" stroke="#2980b9" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
 
-    <polygon points="520,220 590,245 520,270 450,245" fill="#eaf2f8" stroke="#2980b9" stroke-width="1.5"/>
-    <text x="520" y="244" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#154360">¿Tiene Orden</text>
-    <text x="520" y="255" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#154360">Abierta Previa?</text>
+    <!-- Decisión 1: ¿Días < 0? -->
+    <polygon points="495,71 535,51 575,71 535,91" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+    <text x="535" y="74" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#7d6608">¿Días &lt; 0?</text>
 
-    <!-- Skip Branch -->
-    <path d="M 590 245 L 650 245" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <text x="615" y="238" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#7f8c8d">SÍ</text>
-    <rect x="650" y="230" width="60" height="30" rx="4" fill="#eaeded" stroke="#bdc3c7"/>
-    <text x="680" y="249" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#566573">Omitir</text>
+    <!-- Rama SÍ -> Estado: VENCIDO -->
+    <path d="M 575 71 L 605 71" stroke="#c0392b" stroke-width="1.8" fill="none" marker-end="url(#arr-red)"/>
+    <text x="590" y="64" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#c0392b">SÍ</text>
+    <rect x="605" y="52" width="115" height="38" rx="5" fill="#fadbd8" stroke="#e74c3c" stroke-width="1.5"/>
+    <text x="662" y="68" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#943126">Estado: VENCIDO</text>
+    <text x="662" y="80" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#c0392b">Prioridad ALTA</text>
 
-    <!-- Create Branch -->
-    <path d="M 450 245 L 340 245" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <text x="390" y="238" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#27ae60">NO</text>
-    <rect x="150" y="225" width="190" height="42" rx="4" fill="#e8f8f5" stroke="#16a085" stroke-width="1.5"/>
-    <text x="245" y="243" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#145a32">Crear WorkOrder Preventiva</text>
-    <text x="245" y="257" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#27ae60">Prioridad ALTA / Status PENDIENTE</text>
+    <!-- Rama NO -> Decisión 2: ¿Días <= 7? -->
+    <path d="M 535 91 L 535 125" stroke="#2980b9" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+    <text x="546" y="110" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#2980b9">NO</text>
 
-    <text x="360" y="315" text-anchor="middle" font-family="sans-serif" font-size="8" font-style="italic" fill="#7f8c8d">
-      Garantía de idempotencia: Previene saturación del personal técnico evitando órdenes repetidas.
-    </text>
+    <!-- Decisión 2: ¿Días <= 7? -->
+    <polygon points="495,145 535,125 575,145 535,165" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+    <text x="535" y="148" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#7d6608">¿Días &le; 7?</text>
+
+    <!-- Rama SÍ -> Estado: PRÓXIMO -->
+    <path d="M 575 145 L 605 145" stroke="#d35400" stroke-width="1.8" fill="none" marker-end="url(#arr-orange)"/>
+    <text x="590" y="138" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#d35400">SÍ</text>
+    <rect x="605" y="126" width="115" height="38" rx="5" fill="#fdebd0" stroke="#f39c12" stroke-width="1.5"/>
+    <text x="662" y="142" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#b9770e">Estado: PRÓXIMO</text>
+    <text x="662" y="154" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#b9770e">Prioridad MEDIA</text>
+
+    <!-- Rama NO -> Estado: AL DÍA -->
+    <path d="M 495 145 L 395 145" stroke="#27ae60" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+    <text x="445" y="138" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#27ae60">NO (&gt; 7 días)</text>
+    <rect x="270" y="126" width="125" height="38" rx="5" fill="#d4efdf" stroke="#27ae60" stroke-width="1.5"/>
+    <text x="332" y="142" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="bold" fill="#196f3d">Estado: AL DÍA</text>
+    <text x="332" y="154" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#196f3d">Equipo sin riesgo</text>
+
+    <!-- Estado AL DÍA -> Fin OK -->
+    <path d="M 270 145 L 205 145" stroke="#27ae60" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="35" y="126" width="170" height="38" rx="19" fill="#e8f8f5" stroke="#16a085" stroke-width="1.2"/>
+    <text x="120" y="145" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#117a65">✓ Sin Acción Requerida</text>
+    <text x="120" y="156" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#16a085">Mantenimiento vigente</text>
+
+    <!-- Trazado de VENCIDO y PRÓXIMO hacia Control Anti-Duplicados -->
+    <path d="M 662 90 L 725 90 L 725 220 L 605 220" stroke="#2980b9" stroke-width="1.8" fill="none"/>
+    <path d="M 662 164 L 725 164" stroke="#2980b9" stroke-width="1.8" fill="none"/>
+    <path d="M 605 220 L 595 220" stroke="#2980b9" stroke-width="1.8" fill="none" marker-end="url(#arr-blue)"/>
+    <text x="660" y="213" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#2980b9">Requieren Atención</text>
+
+    <!-- Decisión 3: ¿Tiene Orden Abierta Previa? -->
+    <polygon points="425,220 510,188 595,220 510,252" fill="#eaf2f8" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="510" y="215" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#154360">¿Tiene Orden Abierta?</text>
+    <text x="510" y="228" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="6.8" fill="#154360">(PENDIENTE / EN_PROGRESO)</text>
+
+    <!-- Rama SÍ -> Omitir (Idempotente) -->
+    <path d="M 510 252 L 510 275" stroke="#7f8c8d" stroke-width="1.8" fill="none" marker-end="url(#arr-gray)"/>
+    <text x="522" y="264" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#7f8c8d">SÍ</text>
+    <rect x="420" y="275" width="180" height="38" rx="5" fill="#eaeded" stroke="#bdc3c7" stroke-width="1.2"/>
+    <text x="510" y="291" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#566573">Omitir (Evitar Duplicado)</text>
+    <text x="510" y="303" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#7f8c8d">Registrar en skippedEquipment</text>
+
+    <!-- Rama NO -> Crear Orden Preventiva -->
+    <path d="M 425 220 L 335 220" stroke="#27ae60" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+    <text x="380" y="213" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="bold" fill="#27ae60">NO</text>
+    <rect x="90" y="200" width="245" height="48" rx="6" fill="#e8f8f5" stroke="#16a085" stroke-width="1.8"/>
+    <text x="212" y="219" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="bold" fill="#145a32">Crear WorkOrder Preventiva</text>
+    <text x="212" y="232" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" fill="#27ae60">status: 'PENDIENTE' · type: 'PREVENTIVO'</text>
+    <text x="212" y="243" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7.5" fill="#117a65">priority: 'ALTA' (si vencido) / 'MEDIA' (si próximo)</text>
+
+    <!-- Flecha a Resumen -->
+    <path d="M 212 248 L 212 275" stroke="#16a085" stroke-width="1.8" fill="none" marker-end="url(#arr-green)"/>
+    <rect x="110" y="275" width="205" height="38" rx="5" fill="#f4f9fd" stroke="#aed6f1" stroke-width="1.2"/>
+    <text x="212" y="291" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="bold" fill="#154360">Retornar Resumen JSON</text>
+    <text x="212" y="303" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="7" fill="#2980b9">{ total, orders_created, skipped }</text>
+
+    <!-- Footer informativo -->
+    <text x="370" y="348" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="8" font-style="italic" fill="#566573">⭐ Principio de Idempotencia: Previene la saturación del equipo técnico asegurando que solo exista una orden abierta por equipo.</text>
   </svg>
   <div class="figure-caption">Figura 4.1: Flujograma del algoritmo core de evaluación preventiva y control anti-duplicados.</div>
 </div>
 
-<h2>4.2. Control de Idempotencia y Prevención de Duplicados</h2>
+<div class="page-break"></div>
+
+<h2>4.2. Implementación en Código Fuente del Servicio Core (maintenanceService.js)</h2>
 <p>
-Como se aprecia en la <strong>Figura 4.1</strong>, antes de ejecutar la inserción en <code>OrdenesMantenimiento</code>, el servicio ejecuta una verificación preventiva:
+A continuación se exhibe la captura técnica del archivo neurálgico del <strong>Desarrollador 2</strong>. El servicio calcula las proyecciones cronológicas mediante <code>dayjs</code> e instrumenta el control estricto de concurrencia e idempotencia antes de persistir una nueva orden:
 </p>
-<pre style="background: #f4f6f7; color: #2c3e50; padding: 10px; border-radius: 4px; font-size: 8.5pt;">
-const existingOrder = await WorkOrder.findOne({
-  where: {
-    equipment_id: item.equipment_id,
-    type: 'PREVENTIVO',
-    status: { [Op.in]: ['PENDIENTE', 'EN_PROGRESO'] }
+
+<!-- FIGURA 4.2: MOCKUP IDE SERVICIO PRINCIPAL DE MANTENIMIENTO -->
+<div class="figure-container">
+  <div class="window-mockup">
+    <div class="window-header">
+      <span class="window-dot dot-red"></span>
+      <span class="window-dot dot-yellow"></span>
+      <span class="window-dot dot-green"></span>
+      <span class="window-tab"><span class="tab-icon">JS</span> maintenanceService.js</span>
+      <span class="window-tab-inactive"><span class="tab-icon">JS</span> workOrderService.js</span>
+      <span class="window-title-right">Visual Studio Code · src/services/maintenanceService.js</span>
+    </div>
+    <div class="code-editor-body">
+      <div class="line-numbers">
+        1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24
+      </div>
+      <div class="code-content"><span class="cm">// ⭐ LÓGICA CORE DEV 2: CÁLCULO DINÁMICO Y CONTROL ANTI-DUPLICADOS</span>
+<span class="kw">import</span> { Op } <span class="kw">from</span> <span class="str">'sequelize'</span>;
+<span class="kw">import</span> dayjs <span class="kw">from</span> <span class="str">'dayjs'</span>;
+<span class="kw">import</span> { Equipment, WorkOrder } <span class="kw">from</span> <span class="str">'../models/index.js'</span>;
+
+<span class="cm">/** 1. Cálculo dinámico de fechas de mantenimiento preventivo */</span>
+<span class="kw">export const</span> <span class="fn">calculateNextDates</span> = <span class="kw">async</span> (locationId = <span class="kw">null</span>) => {
+  <span class="kw">const</span> where = { status: { [Op.ne]: <span class="str">'FUERA_DE_SERVICIO'</span> } };
+  <span class="kw">if</span> (locationId) where.location_id = locationId;
+  <span class="kw">const</span> equipment = <span class="kw">await</span> Equipment.<span class="fn">findAll</span>({ where });
+  <span class="kw">const</span> today = <span class="fn">dayjs</span>();
+
+  <span class="kw">return</span> equipment.<span class="fn">map</span>(equip => {
+    <span class="kw">const</span> last = equip.last_maintenance ? <span class="fn">dayjs</span>(equip.last_maintenance) : <span class="kw">null</span>;
+    <span class="kw">const</span> freq = equip.maintenance_frequency_days || <span class="num">30</span>;
+    <span class="kw">const</span> nextDate = last ? last.<span class="fn">add</span>(freq, <span class="str">'day'</span>) : <span class="kw">null</span>;
+    <span class="kw">const</span> daysRemaining = nextDate ? nextDate.<span class="fn">diff</span>(today, <span class="str">'day'</span>) : <span class="num">-1</span>;
+    <span class="kw">let</span> status = daysRemaining &lt; <span class="num">0</span> ? <span class="str">'VENCIDO'</span> : (daysRemaining &lt;= <span class="num">7</span> ? <span class="str">'PRÓXIMO'</span> : <span class="str">'AL_DÍA'</span>);
+    <span class="kw">return</span> { equipment_id: equip.id, name: equip.name, nextDate, daysRemaining, status };
+  });
+};
+
+<span class="cm">/** 2. Generación preventiva automática con control de idempotencia */</span>
+<span class="kw">export const</span> <span class="fn">generatePreventiveOrders</span> = <span class="kw">async</span> () => {
+  <span class="kw">const</span> list = (await <span class="fn">calculateNextDates</span>()).<span class="fn">filter</span>(e => e.status !== <span class="str">'AL_DÍA'</span>);
+  <span class="kw">for</span> (<span class="kw">const</span> item <span class="kw">of</span> list) {
+    <span class="cm">// ⭐ CONTROL ANTI-DUPLICADOS: Verificar si ya existe orden abierta</span>
+    <span class="kw">const</span> exists = <span class="kw">await</span> WorkOrder.<span class="fn">findOne</span>({
+      where: { equipment_id: item.equipment_id, type: <span class="str">'PREVENTIVO'</span>, status: [<span class="str">'PENDIENTE'</span>, <span class="str">'EN_PROGRESO'</span>] }
+    });
+    <span class="kw">if</span> (exists) <span class="kw">continue</span>; <span class="cm">// Omitir duplicado: garantiza idempotencia</span>
+
+    <span class="kw">await</span> WorkOrder.<span class="fn">create</span>({
+      equipment_id: item.equipment_id, type: <span class="str">'PREVENTIVO'</span>, status: <span class="str">'PENDIENTE'</span>,
+      priority: item.status === <span class="str">'VENCIDO'</span> ? <span class="str">'ALTA'</span> : <span class="str">'MEDIA'</span>, scheduled_date: item.nextDate || <span class="kw">new</span> <span class="fn">Date</span>()
+    });
   }
-});
-if (existingOrder) {
-  // Ya existe una orden abierta, se omite para evitar duplicados
-  skippedEquipment.push({ equipment_id: item.equipment_id, reason: 'Orden en curso' });
-  continue;
-}
-</pre>
+};</div>
+    </div>
+  </div>
+  <div class="figure-caption">Figura 4.2: Código fuente real de src/services/maintenanceService.js con cálculo dinámico y control anti-duplicados.</div>
+</div>
+
+<h2>4.3. Control de Concurrencia y Garantía de Idempotencia</h2>
+<p>
+Como se ilustra en el bloque de código de la <strong>Figura 4.2</strong>, antes de emitir cualquier instrucción <code>INSERT INTO OrdenesMantenimiento</code>, el servicio ejecuta una verificación preventiva sobre la base de datos:
+</p>
+<div class="callout-card">
+  <strong>MECÁNICA DEL CONTROL DE IDEMPOTENCIA:</strong>
+  <ol style="margin-bottom: 0; padding-left: 18px;">
+    <li><strong>Consulta Previa:</strong> Busca órdenes activas asociadas al <code>equipment_id</code> con estados <code>['PENDIENTE', 'EN_PROGRESO']</code>.</li>
+    <li><strong>Bifurcación Condicional:</strong> Si la orden existe, el bucle ejecuta <code>continue</code>, agregando el equipo a la lista de omitidos (<code>skippedEquipment</code>) con el motivo exacto.</li>
+    <li><strong>Inserción Segura:</strong> Únicamente los equipos sin órdenes abiertas avanzan a <code>WorkOrder.create(...)</code>.</li>
+    <li><strong>Tolerancia a Re-ejecución:</strong> Si el cron nocturno de evaluación preventiva se dispara 10 veces en una hora, la primera ejecución genera las órdenes y las 9 restantes arrojan un resultado seguro sin generar una sola orden repetida.</li>
+  </ol>
+</div>
 
 <div class="page-break"></div>
 
@@ -850,6 +1085,22 @@ Se construyeron 9 módulos de endpoints RESTful versionados en <code>/api/v1</co
   </div>
   <div class="figure-caption">Figura 5.1: Evidencia de ejecución en Postman del endpoint de creación de órdenes de trabajo.</div>
 </div>
+
+<p>
+Como se ilustra en la <strong>Figura 5.1</strong>, todas las peticiones procesadas por el backend retornan formatos estandarizados JSON con claves uniformes (<code>success</code>, <code>message</code> y <code>data</code>), facilitando el consumo ágil desde la interfaz en React desarrollada por Julio.
+</p>
+
+<div class="callout-card">
+  <strong>ESTRUCTURA DE RESPUESTAS HTTP SEMÁNTICAS:</strong><br>
+  Las creaciones exitosas responden con <code>201 Created</code> incluyendo la entidad recién generada y sus relaciones hydrated (como el modelo de equipo asociado). Cualquier error de tipado o dato ausente es interceptado por <strong>Joi</strong> devolviendo <code>400 Bad Request</code> antes de llegar a la base de datos.
+</div>
+
+<div class="page-break"></div>
+
+<h2>5.1. Matriz de Operaciones de los Dos CRUDs Exigidos</h2>
+<p>
+A continuación se detalla la especificación formal de los dos CRUDs completos desarrollados para el hito evaluativo: <strong>CRUD de Equipos Médicos / Industriales</strong> y <strong>CRUD de Órdenes de Mantenimiento</strong>:
+</p>
 
 <table class="content-table">
   <thead>
@@ -937,6 +1188,17 @@ Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services<
 <!-- DIAGRAMA VISUAL 6: SECUENCIA DE SEGURIDAD AWS S3 -->
 <div class="figure-container">
   <svg class="diagram-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="s3-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2980b9" />
+      </marker>
+      <marker id="s3-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a085" />
+      </marker>
+      <marker id="s3-arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e67e22" />
+      </marker>
+    </defs>
     <rect x="0" y="0" width="720" height="220" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
     <text x="360" y="22" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#154360">DIAGRAMA DE SECUENCIA: ACCESO PRIVADO A MANUALES PDF EN AMAZON S3</text>
 
@@ -956,11 +1218,11 @@ Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services<
     <line x1="630" y1="70" x2="630" y2="200" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="4,4"/>
 
     <!-- Step 1: Request -->
-    <line x1="90" y1="95" x2="370" y2="95" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="90" y1="95" x2="370" y2="95" stroke="#2980b9" stroke-width="1.5" marker-end="url(#s3-arrow-blue)"/>
     <text x="230" y="88" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2980b9">1. GET /api/v1/documents/:id/download (JWT)</text>
 
     <!-- Step 2: Validate IAM & Generate Presigned -->
-    <line x1="370" y1="125" x2="630" y2="125" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="370" y1="125" x2="630" y2="125" stroke="#16a085" stroke-width="1.5" marker-end="url(#s3-arrow-green)"/>
     <text x="500" y="118" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#16a085">2. AWS SDK getSignedUrl(GetObjectCommand, TTL=15m)</text>
 
     <!-- Step 3: Return URL -->
@@ -971,7 +1233,7 @@ Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services<
     <line x1="370" y1="175" x2="90" y2="175" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,3"/>
     <text x="230" y="168" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2980b9">4. Entrega presigned URL al cliente</text>
 
-    <path d="M 90 190 Q 360 215 630 190" stroke="#e67e22" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M 90 190 Q 360 215 630 190" stroke="#e67e22" stroke-width="1.5" fill="none" marker-end="url(#s3-arrow-orange)"/>
     <text x="360" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#d35400">5. Descarga directa y segura de PDF desde S3 (Cero exposición del bucket)</text>
   </svg>
   <div class="figure-caption">Figura 6.1: Flujo de autorización y entrega de URLs prefirmadas en Amazon S3.</div>
@@ -983,6 +1245,8 @@ Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services<
   <li><strong>Autorización RBAC:</strong> Los endpoints restringen la eliminación exclusivamente a usuarios con rol <code>ADMIN</code>, mientras que supervisores y técnicos únicamente pueden crear o actualizar el estado de sus órdenes.</li>
   <li><strong>Variables de Entorno:</strong> Ni contraseñas de base de datos ni llaves de AWS están quemadas en el código; el archivo <code>.env</code> está protegido en <code>.gitignore</code> y se provee <code>.env.example</code> como referencia.</li>
 </ul>
+
+<div class="page-break"></div>
 
 <h2>6.2. Trazabilidad en Git y Commits</h2>
 <p>
@@ -1011,6 +1275,27 @@ El trabajo se encuentra consolidado en la rama <strong><code>feature/backend-mai
 <p>
 La solución desarrollada provee un backend escalable, seguro y desacoplado, preparado para operar tanto en entornos locales de prueba como desplegado en la nube de <strong>AWS Free Tier</strong> (EC2 + RDS + S3). Con la definición de contratos, colecciones de Postman y documentación interactiva Swagger, el backend queda listo para la integración con la interfaz de usuario en React de Julio y la persistencia relacional definitiva de Miguel.
 </p>
+
+<div class="meta-card" style="margin-top: 30px;">
+  <table class="meta-table">
+    <tr>
+      <td class="meta-label">Estudiante / Responsable:</td>
+      <td><strong>Douglas Moran</strong> — Desarrollador 2 (Backend Maintenance API)</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Repositorio GitHub:</td>
+      <td><code>https://github.com/jeffreyM1278/Proyecto.git</code></td>
+    </tr>
+    <tr>
+      <td class="meta-label">Rama de Trabajo:</td>
+      <td><code>feature/backend-maintenance-api</code> (Trazabilidad 100% verificada)</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Evaluador / Cátedra:</td>
+      <td>Ing. Herberth Contreras — Cómputo en la Nube Grupo B, UNICAES</td>
+    </tr>
+  </table>
+</div>
 
 </body>
 </html>

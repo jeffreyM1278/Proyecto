@@ -631,58 +631,10 @@ Para evitar el "código espagueti" y facilitar el trabajo colaborativo con los d
   <li><strong>Fail-Fast (Falla Rápido):</strong> A través de <strong>Joi</strong>, cualquier solicitud que carezca de campos obligatorios (como el número de serie de un equipo) es rechazada en la frontera del sistema con un código semántico <code>400 Bad Request</code>, impidiendo consumo inútil de recursos en la base de datos.</li>
 </ul>
 
-<!-- DIAGRAMA VISUAL 2: MOCKUP DE IDE Y EXPLORADOR DE ARCHIVOS -->
+<!-- DIAGRAMA VISUAL 2: CAPTURA REAL EN VS CODE DEL ÁRBOL DE ARCHIVOS -->
 <div class="figure-container">
-  <div class="window-mockup">
-    <div class="window-header">
-      <span class="window-dot dot-red"></span>
-      <span class="window-dot dot-yellow"></span>
-      <span class="window-dot dot-green"></span>
-      <span class="window-title">Visual Studio Code — Proyecto/backend (feature/backend-maintenance-api)</span>
-    </div>
-    <div class="window-body" style="display: grid; grid-template-columns: 260px 1fr; gap: 15px;">
-      <!-- Columna Izquierda: Árbol de Archivos -->
-      <div style="border-right: 1px solid #333842; padding-right: 10px; font-size: 8pt;">
-        <span style="color: #61afef; font-weight: bold;">▼ BACKEND</span><br>
-        &nbsp;&nbsp;├── <span style="color: #e5c07b;">.env.example</span><br>
-        &nbsp;&nbsp;├── <span style="color: #e5c07b;">.gitignore</span><br>
-        &nbsp;&nbsp;├── <span style="color: #98c379;">package.json</span><br>
-        &nbsp;&nbsp;├── <span style="color: #98c379;">README.md</span><br>
-        &nbsp;&nbsp;├── <span style="color: #61afef;">MedControl-API.postman_collection.json</span><br>
-        &nbsp;&nbsp;└── <span style="color: #61afef; font-weight: bold;">▼ src</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">server.js</span> <span style="color: #5c6370;">(Entry point)</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">app.js</span> <span style="color: #5c6370;">(Express &amp; Swagger)</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ config/</span> (database, aws, swagger)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ middlewares/</span> (auth, error, validator)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ models/</span> (Equipment, WorkOrder, 20 DB)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ validators/</span> (Joi schemas)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd; font-weight: bold;">▼ services/</span> ⭐<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">maintenanceService.js</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">workOrderService.js</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span style="color: #e5c07b;">documentService.js</span><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ controllers/</span> (9 REST controllers)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span style="color: #c678dd;">▼ routes/</span> (9 router modules)<br>
-      </div>
-      <!-- Columna Derecha: Vista previa de código -->
-      <div style="font-size: 8pt;">
-        <span class="cm">// src/server.js — Inicialización resiliente con Sequelize</span><br>
-        <span class="kw">import</span> app <span class="kw">from</span> <span class="str">'./app.js'</span>;<br>
-        <span class="kw">import</span> { sequelize } <span class="kw">from</span> <span class="str">'./models/index.js'</span>;<br><br>
-        <span class="kw">const</span> <span class="fn">startServer</span> = <span class="kw">async</span> () => {<br>
-        &nbsp;&nbsp;<span class="kw">try</span> {<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> sequelize.<span class="fn">authenticate</span>();<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">log</span>(<span class="str">'✅ Conexión a Base de Datos establecida.'</span>);<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> sequelize.<span class="fn">sync</span>({ alter: <span class="kw">true</span> });<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">log</span>(<span class="str">'✅ Modelos sincronizados automáticamente.'</span>);<br>
-        &nbsp;&nbsp;} <span class="kw">catch</span> (err) {<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">warn</span>(<span class="str">'⚠️ Modo desarrollo: Servidor activo sin BD local.'</span>);<br>
-        &nbsp;&nbsp;}<br>
-        &nbsp;&nbsp;app.<span class="fn">listen</span>(<span class="num">3000</span>, () => console.<span class="fn">log</span>(<span class="str">'🚀 Puerto 3000 activo'</span>));<br>
-        };
-      </div>
-    </div>
-  </div>
-  <div class="figure-caption">Figura 2.1: Representación del espacio de trabajo en IDE con la estructura modular de directorios.</div>
+  <img src="docs/img/vscode_server_explorer.png" style="width: 100%; max-width: 650px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - server.js y Explorador">
+  <div class="figure-caption">Figura 2.1: Captura de pantalla real en Visual Studio Code con el árbol de directorios modular y src/server.js.</div>
 </div>
 
 <div class="page-break"></div>
@@ -757,47 +709,29 @@ Para satisfacer el diseño de 20 tablas propuesto por el Modelador de Base de Da
   <div class="figure-caption">Figura 3.1: Diagrama de Entidad-Relación entre las entidades principales del backend.</div>
 </div>
 
-<!-- FIGURA 3.2: MOCKUP IDE CONFIGURACIÓN DE SEQUELIZE -->
+<div class="page-break"></div>
+
+<h2>3.1. Implementación de la Capa de Conexión y Pool de Recursos (src/config/database.js)</h2>
+<p>
+Para garantizar la resiliencia en entornos de producción y la compatibilidad con diferentes motores de base de datos, el archivo <code>src/config/database.js</code> encapsula la configuración de Sequelize mediante variables de entorno, implementando un pool de conexiones optimizado:
+</p>
+
+<!-- FIGURA 3.2: CAPTURA REAL DE VS CODE CONFIGURACIÓN DE SEQUELIZE -->
 <div class="figure-container">
-  <div class="window-mockup">
-    <div class="window-header">
-      <span class="window-dot dot-red"></span>
-      <span class="window-dot dot-yellow"></span>
-      <span class="window-dot dot-green"></span>
-      <span class="window-tab"><span class="tab-icon">JS</span> database.js</span>
-      <span class="window-tab-inactive"><span class="tab-icon">JS</span> index.js</span>
-      <span class="window-title-right">Visual Studio Code · src/config/database.js</span>
-    </div>
-    <div class="code-editor-body">
-      <div class="line-numbers">
-        1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20
-      </div>
-      <div class="code-content"><span class="cm">// Configuración de conexión y pool resiliente con Sequelize ORM</span>
-<span class="kw">import</span> { Sequelize } <span class="kw">from</span> <span class="str">'sequelize'</span>;
-<span class="kw">import</span> config <span class="kw">from</span> <span class="str">'./index.js'</span>;
-
-<span class="kw">const</span> dialect = config.db.dialect || <span class="str">'mssql'</span>; <span class="cm">// 'mssql' (local) o 'mysql' (AWS RDS)</span>
-
-<span class="kw">const</span> sequelize = <span class="kw">new</span> <span class="fn">Sequelize</span>(
-  config.db.name, config.db.user, config.db.password,
-  {
-    host: config.db.host,
-    port: config.db.port,
-    dialect,
-    pool: {
-      max: <span class="num">10</span>,      <span class="cm">// Máximo 10 conexiones activas simultáneas</span>
-      min: <span class="num">0</span>,       <span class="cm">// Cero conexiones ociosas para optimizar memoria RAM</span>
-      acquire: <span class="num">30000</span>, <span class="cm">// Timeout de adquisición: 30 segundos</span>
-      idle: <span class="num">10000</span>    <span class="cm">// Liberar conexión tras 10s de inactividad</span>
-    },
-    logging: config.app.env === <span class="str">'development'</span> ? console.log : <span class="kw">false</span>
-  }
-);
-<span class="kw">export default</span> sequelize;</div>
-    </div>
-  </div>
-  <div class="figure-caption">Figura 3.2: Configuración del Pool de Conexiones y dialecto dinámico en src/config/database.js.</div>
+  <img src="docs/img/vscode_database_config.png" style="width: 100%; max-width: 620px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - database.js">
+  <div class="figure-caption">Figura 3.2: Captura real en Visual Studio Code de la configuración del Pool de Conexiones y dialecto dinámico en src/config/database.js.</div>
 </div>
+
+<div class="callout-card">
+  <strong>ASPECTOS DESTACADOS DE LA CONFIGURACIÓN:</strong>
+  <ul style="margin-bottom: 0; padding-left: 18px;">
+    <li><strong>Pool de Conexiones:</strong> <code>max: 10, min: 0, acquire: 30000ms, idle: 10000ms</code> para evitar saturación de conexiones en la base de datos.</li>
+    <li><strong>Soporte Multi-Motor:</strong> Compatibilidad transparente entre dialectos <code>mysql</code> (AWS RDS) y <code>mssql</code> (SQL Server con tedious).</li>
+    <li><strong>Logging Condicional:</strong> Trazabilidad SQL activa en desarrollo y desactivada en producción para máxima eficiencia.</li>
+  </ul>
+</div>
+
+<div class="page-break"></div>
 
 <!-- ========================================== -->
 <!-- 5. LÓGICA CORE: ALGORITMOS PREVENTIVOS     -->
@@ -954,62 +888,10 @@ El sistema no almacena fechas de mantenimiento preventivo como constantes estát
 A continuación se exhibe la captura técnica del archivo neurálgico del <strong>Desarrollador 2</strong>. El servicio calcula las proyecciones cronológicas mediante <code>dayjs</code> e instrumenta el control estricto de concurrencia e idempotencia antes de persistir una nueva orden:
 </p>
 
-<!-- FIGURA 4.2: MOCKUP IDE SERVICIO PRINCIPAL DE MANTENIMIENTO -->
+<!-- FIGURA 4.2: CAPTURA REAL DE VS CODE DEL SERVICIO PRINCIPAL -->
 <div class="figure-container">
-  <div class="window-mockup">
-    <div class="window-header">
-      <span class="window-dot dot-red"></span>
-      <span class="window-dot dot-yellow"></span>
-      <span class="window-dot dot-green"></span>
-      <span class="window-tab"><span class="tab-icon">JS</span> maintenanceService.js</span>
-      <span class="window-tab-inactive"><span class="tab-icon">JS</span> workOrderService.js</span>
-      <span class="window-title-right">Visual Studio Code · src/services/maintenanceService.js</span>
-    </div>
-    <div class="code-editor-body">
-      <div class="line-numbers">
-        1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24
-      </div>
-      <div class="code-content"><span class="cm">// ⭐ LÓGICA CORE DEV 2: CÁLCULO DINÁMICO Y CONTROL ANTI-DUPLICADOS</span>
-<span class="kw">import</span> { Op } <span class="kw">from</span> <span class="str">'sequelize'</span>;
-<span class="kw">import</span> dayjs <span class="kw">from</span> <span class="str">'dayjs'</span>;
-<span class="kw">import</span> { Equipment, WorkOrder } <span class="kw">from</span> <span class="str">'../models/index.js'</span>;
-
-<span class="cm">/** 1. Cálculo dinámico de fechas de mantenimiento preventivo */</span>
-<span class="kw">export const</span> <span class="fn">calculateNextDates</span> = <span class="kw">async</span> (locationId = <span class="kw">null</span>) => {
-  <span class="kw">const</span> where = { status: { [Op.ne]: <span class="str">'FUERA_DE_SERVICIO'</span> } };
-  <span class="kw">if</span> (locationId) where.location_id = locationId;
-  <span class="kw">const</span> equipment = <span class="kw">await</span> Equipment.<span class="fn">findAll</span>({ where });
-  <span class="kw">const</span> today = <span class="fn">dayjs</span>();
-
-  <span class="kw">return</span> equipment.<span class="fn">map</span>(equip => {
-    <span class="kw">const</span> last = equip.last_maintenance ? <span class="fn">dayjs</span>(equip.last_maintenance) : <span class="kw">null</span>;
-    <span class="kw">const</span> freq = equip.maintenance_frequency_days || <span class="num">30</span>;
-    <span class="kw">const</span> nextDate = last ? last.<span class="fn">add</span>(freq, <span class="str">'day'</span>) : <span class="kw">null</span>;
-    <span class="kw">const</span> daysRemaining = nextDate ? nextDate.<span class="fn">diff</span>(today, <span class="str">'day'</span>) : <span class="num">-1</span>;
-    <span class="kw">let</span> status = daysRemaining &lt; <span class="num">0</span> ? <span class="str">'VENCIDO'</span> : (daysRemaining &lt;= <span class="num">7</span> ? <span class="str">'PRÓXIMO'</span> : <span class="str">'AL_DÍA'</span>);
-    <span class="kw">return</span> { equipment_id: equip.id, name: equip.name, nextDate, daysRemaining, status };
-  });
-};
-
-<span class="cm">/** 2. Generación preventiva automática con control de idempotencia */</span>
-<span class="kw">export const</span> <span class="fn">generatePreventiveOrders</span> = <span class="kw">async</span> () => {
-  <span class="kw">const</span> list = (await <span class="fn">calculateNextDates</span>()).<span class="fn">filter</span>(e => e.status !== <span class="str">'AL_DÍA'</span>);
-  <span class="kw">for</span> (<span class="kw">const</span> item <span class="kw">of</span> list) {
-    <span class="cm">// ⭐ CONTROL ANTI-DUPLICADOS: Verificar si ya existe orden abierta</span>
-    <span class="kw">const</span> exists = <span class="kw">await</span> WorkOrder.<span class="fn">findOne</span>({
-      where: { equipment_id: item.equipment_id, type: <span class="str">'PREVENTIVO'</span>, status: [<span class="str">'PENDIENTE'</span>, <span class="str">'EN_PROGRESO'</span>] }
-    });
-    <span class="kw">if</span> (exists) <span class="kw">continue</span>; <span class="cm">// Omitir duplicado: garantiza idempotencia</span>
-
-    <span class="kw">await</span> WorkOrder.<span class="fn">create</span>({
-      equipment_id: item.equipment_id, type: <span class="str">'PREVENTIVO'</span>, status: <span class="str">'PENDIENTE'</span>,
-      priority: item.status === <span class="str">'VENCIDO'</span> ? <span class="str">'ALTA'</span> : <span class="str">'MEDIA'</span>, scheduled_date: item.nextDate || <span class="kw">new</span> <span class="fn">Date</span>()
-    });
-  }
-};</div>
-    </div>
-  </div>
-  <div class="figure-caption">Figura 4.2: Código fuente real de src/services/maintenanceService.js con cálculo dinámico y control anti-duplicados.</div>
+  <img src="docs/img/vscode_idempotency_order.png" style="width: 100%; max-width: 650px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - maintenanceService.js">
+  <div class="figure-caption">Figura 4.2: Captura real en Visual Studio Code de src/services/maintenanceService.js implementando la generación automática y el control anti-duplicados.</div>
 </div>
 
 <h2>4.3. Control de Concurrencia y Garantía de Idempotencia</h2>

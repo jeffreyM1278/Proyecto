@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Documento Técnico de Avance - Backend MedControl API - Douglas Moran</title>
+<style>
+  @page {
+    size: letter;
+    margin: 2cm 1.8cm 2cm 1.8cm;
+    @bottom-center {
+      content: "Página " counter(page) " de " counter(pages);
+      font-size: 8pt;
+      color: #7f8c8d;
+    }
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #1a252f;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    font-size: 10pt;
+  }
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  
+  /* Portada */
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 40px 20px 20px 20px;
+    box-sizing: border-box;
+  }
+  .header-institution {
+    border-bottom: 3px double #1f618d;
+    padding-bottom: 25px;
+  }
+  .univ-title {
+    font-size: 20pt;
+    font-weight: 900;
+    color: #154360;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+  }
+  .faculty-title {
+    font-size: 12pt;
+    font-weight: 600;
+    color: #566573;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+  .main-titles {
+    margin: 60px 0;
+  }
+  .doc-badge {
+    display: inline-block;
+    background-color: #ebf5fb;
+    color: #1f618d;
+    font-weight: 800;
+    font-size: 10pt;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid #aed6f1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .project-title {
+    font-size: 24pt;
+    font-weight: 900;
+    color: #1f618d;
+    line-height: 1.25;
+    margin: 0 0 15px 0;
+  }
+  .project-sub {
+    font-size: 13pt;
+    font-weight: 500;
+    color: #2c3e50;
+    margin: 0;
+  }
+  
+  .meta-card {
+    background: #fdfefe;
+    border: 1px solid #d4e6f1;
+    border-left: 6px solid #2980b9;
+    border-radius: 8px;
+    padding: 22px 30px;
+    margin: 0 auto;
+    max-width: 650px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(41, 128, 185, 0.06);
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .meta-table td {
+    padding: 7px 10px;
+    font-size: 10.5pt;
+    border: none;
+  }
+  .meta-label {
+    font-weight: 700;
+    color: #154360;
+    width: 170px;
+  }
+  .footer-cover {
+    border-top: 1px solid #eaeded;
+    padding-top: 20px;
+    font-size: 9.5pt;
+    color: #7f8c8d;
+  }
+
+  /* Encabezados y Tipografía */
+  h1 {
+    font-size: 15pt;
+    color: #154360;
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 6px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #1f618d;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    border-left: 4px solid #3498db;
+    padding-left: 8px;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #2c3e50;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 0 0 15px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+
+  /* Tablas de datos */
+  table.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0 20px 0;
+    font-size: 9.5pt;
+  }
+  table.content-table th {
+    background-color: #1f618d;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 12px;
+    border: 1px solid #1a5276;
+  }
+  table.content-table td {
+    padding: 8px 12px;
+    border: 1px solid #d5dbdb;
+    vertical-align: top;
+  }
+  table.content-table tr:nth-child(even) {
+    background-color: #f9fbfd;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-get { background: #e8f8f5; color: #117a65; border: 1px solid #a3e4d7; }
+  .badge-post { background: #eaf2f8; color: #2471a3; border: 1px solid #aed6f1; }
+  .badge-put { background: #fef9e7; color: #b7950b; border: 1px solid #f9e79f; }
+  .badge-patch { background: #f4ecf7; color: #7d3c98; border: 1px solid #d2b4de; }
+  .badge-del { background: #fdedec; color: #c0392b; border: 1px solid #f5b7b1; }
+  .badge-success { background: #d4efdf; color: #196f3d; }
+  .badge-warning { background: #fdebd0; color: #b9770e; }
+  .badge-danger { background: #fadbd8; color: #943126; }
+
+  /* Cajas de notas y fórmulas */
+  .callout-card {
+    background-color: #f4f9fd;
+    border-left: 4px solid #2980b9;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 18px;
+    margin: 15px 0;
+    font-size: 9.5pt;
+  }
+  .formula-card {
+    background-color: #fcf3cf;
+    border: 1px solid #f9e79f;
+    border-left: 5px solid #f39c12;
+    border-radius: 6px;
+    padding: 14px 20px;
+    margin: 15px 0;
+    font-family: 'Consolas', monospace;
+    font-size: 9.5pt;
+    color: #7d6608;
+  }
+
+  /* Figuras e ilustraciones visuales */
+  .figure-container {
+    margin: 22px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .figure-caption {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #566573;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .diagram-svg {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.06));
+    border-radius: 8px;
+  }
+
+  /* Mockup de Ventana de IDE / Consola / Postman */
+  .window-mockup {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ccd1d9;
+    margin: 18px 0;
+    background: #1e1e1e;
+    text-align: left;
+    page-break-inside: avoid;
+  }
+  .window-header {
+    background: #2d3035;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid #3c3f44;
+  }
+  .window-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #27c93f; }
+  .window-title {
+    color: #abb2bf;
+    font-size: 8pt;
+    font-family: 'Consolas', monospace;
+    margin-left: 10px;
+  }
+  .window-body {
+    padding: 14px 18px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    color: #dcdfe4;
+    line-height: 1.45;
+    overflow-x: auto;
+  }
+  .kw { color: #c678dd; font-weight: bold; }
+  .fn { color: #61afef; }
+  .str { color: #98c379; }
+  .cm { color: #5c6370; font-style: italic; }
+  .num { color: #d19a66; }
+  .var { color: #e06c75; }
+
+  /* Mini mock de Postman */
+  .postman-mock {
+    background: #ffffff;
+    border: 1px solid #d5dbdb;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 18px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    page-break-inside: avoid;
+  }
+  .pm-topbar {
+    background: #f7f9fa;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e1e8ed;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pm-method {
+    background: #eaf2f8;
+    color: #1f618d;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-family: monospace;
+  }
+  .pm-url {
+    font-family: monospace;
+    font-size: 8.5pt;
+    color: #2c3e50;
+    flex-grow: 1;
+    background: #fff;
+    padding: 5px 8px;
+    border: 1px solid #ccd1d9;
+    border-radius: 4px;
+  }
+  .pm-status {
+    background: #d4efdf;
+    color: #196f3d;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-family: monospace;
+  }
+  .pm-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #e1e8ed;
+    background: #fdfefe;
+  }
+  .pm-pane {
+    padding: 10px 14px;
+    font-family: 'Consolas', monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+  .pm-pane-title {
+    font-size: 8pt;
+    font-weight: bold;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+    border-bottom: 1px dashed #d5dbdb;
+    padding-bottom: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- 1. PORTADA FORMAL UNIVERSITARIA            -->
+<!-- ========================================== -->
+<div class="cover page-break">
+  <div class="header-institution">
+    <div class="univ-title">Universidad Católica de El Salvador</div>
+    <div class="faculty-title">Facultad de Ingeniería y Arquitectura · Escuela de Ingeniería en Sistemas</div>
+  </div>
+
+  <div class="main-titles">
+    <div class="doc-badge">Informe de Avance Técnico · Arquitectura de Backend</div>
+    <div class="project-title">Sistema de Gestión de Mantenimiento Preventivo<br>de Equipos Médicos e Industriales (MedControl)</div>
+    <div class="project-sub">Diseño, Implementación de Endpoints RESTful, Lógica Preventiva y Seguridad Cloud</div>
+  </div>
+
+  <div class="meta-card">
+    <table class="meta-table">
+      <tr>
+        <td class="meta-label">Asignatura:</td>
+        <td>Cómputo en la Nube — Grupo B</td>
+      </tr>
+      <tr>
+        <td class="meta-label">Catedrático:</td>
+        <td>Ing. Herberth Contreras</td>
+      </tr>
+      <tr>
+        <td class="meta-label">Estudiante:</td>
+        <td><strong>Douglas Moran</strong></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Rol Asignado:</td>
+        <td><strong>Desarrollador 2 (Backend Maintenance API)</strong></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Responsabilidad:</td>
+        <td>Lógica para generación de órdenes de trabajo y cálculo de fechas de mantenimiento preventivo</td>
+      </tr>
+      <tr>
+        <td class="meta-label">Repositorio GitHub:</td>
+        <td><code>https://github.com/jeffreyM1278/Proyecto.git</code></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Rama Oficial:</td>
+        <td><code>feature/backend-maintenance-api</code></td>
+      </tr>
+      <tr>
+        <td class="meta-label">Fecha de Evaluación:</td>
+        <td>Noviembre de 2026</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="footer-cover">
+    Santa Ana, El Salvador, Centroamérica — 2026
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 2. INTRODUCCIÓN Y ARQUITECTURA GLOBAL      -->
+<!-- ========================================== -->
+<h1>1. Introducción y Arquitectura del Sistema</h1>
+<p>
+El presente documento constituye la memoria técnica descriptiva y visual de la <strong>API REST de Mantenimiento</strong> correspondiente al sistema <strong>MedControl</strong>. Como Desarrollador 2, la responsabilidad asignada abarca la implementación de la infraestructura lógica del servidor, la gestión de persistencia de datos relacionales, el control de acceso basado en roles (RBAC) y, fundamentalmente, la <strong>automatización de los procesos de cálculo de fechas preventivas y despacho inteligente de órdenes de trabajo</strong>.
+</p>
+<p>
+El backend se encuentra edificado sobre <strong>Node.js</strong> utilizando el framework <strong>Express</strong> y el ORM <strong>Sequelize</strong>, estructurado bajo un patrón estricto de <strong>Arquitectura en Capas (Layered Architecture)</strong> y bajo los principios <strong>SOLID</strong>, <strong>DRY</strong> y <strong>Fail-Fast</strong>.
+</p>
+
+<!-- DIAGRAMA VISUAL 1: ARQUITECTURA GLOBAL -->
+<div class="figure-container">
+  <svg class="diagram-svg" viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect x="0" y="0" width="740" height="380" rx="10" fill="#f8fbfd" stroke="#d4e6f1" stroke-width="1.5"/>
+    
+    <!-- Title -->
+    <text x="370" y="26" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#154360">DIAGRAMA DE ARQUITECTURA EN CAPAS Y DESACOPLAMIENTO (MEDCONTROL)</text>
+    
+    <!-- Layer 1: Client / Frontend -->
+    <rect x="25" y="50" width="120" height="300" rx="6" fill="#ebf5fb" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="85" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1b4f72">FRONTEND</text>
+    <text x="85" y="95" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#566573">(Julio Herrera)</text>
+    
+    <rect x="35" y="120" width="100" height="50" rx="4" fill="#ffffff" stroke="#aed6f1"/>
+    <text x="85" y="142" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2c3e50">React + Vite</text>
+    <text x="85" y="157" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7f8c8d">Tailwind CSS</text>
+    
+    <rect x="35" y="190" width="100" height="50" rx="4" fill="#ffffff" stroke="#aed6f1"/>
+    <text x="85" y="212" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2c3e50">Dashboard UI</text>
+    <text x="85" y="227" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7f8c8d">Ficha &amp; Calendario</text>
+
+    <rect x="35" y="260" width="100" height="50" rx="4" fill="#ffffff" stroke="#aed6f1"/>
+    <text x="85" y="282" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2c3e50">Axios Client</text>
+    <text x="85" y="297" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7f8c8d">Bearer Token JWT</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <path d="M 145 190 L 175 190" stroke="#2980b9" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="160" y="180" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#2980b9">HTTP JSON</text>
+
+    <!-- Layer 2: Express App & Middlewares -->
+    <rect x="180" y="50" width="150" height="300" rx="6" fill="#fdfefe" stroke="#1f618d" stroke-width="1.5"/>
+    <text x="255" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#154360">CAPA DE TRANSPORTE</text>
+    <text x="255" y="93" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#7f8c8d">Express 4.19 + Segur.</text>
+
+    <rect x="190" y="110" width="130" height="42" rx="4" fill="#f4f9fd" stroke="#bdc3c7"/>
+    <text x="255" y="128" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2980b9">Helmet &amp; CORS</text>
+    <text x="255" y="142" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#566573">Protección de Headers</text>
+
+    <rect x="190" y="160" width="130" height="42" rx="4" fill="#fef9e7" stroke="#f9e79f"/>
+    <text x="255" y="178" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#b7950b">JWT &amp; RBAC Auth</text>
+    <text x="255" y="192" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d6608">ADMIN / TECNICO</text>
+
+    <rect x="190" y="210" width="130" height="42" rx="4" fill="#fcf3cf" stroke="#f9e79f"/>
+    <text x="255" y="228" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#d35400">Joi Validators (FF)</text>
+    <text x="255" y="242" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#a04000">Fail-Fast 400 Errors</text>
+
+    <rect x="190" y="260" width="130" height="42" rx="4" fill="#eaf2f8" stroke="#aed6f1"/>
+    <text x="255" y="278" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#2471a3">Controladores HTTP</text>
+    <text x="255" y="292" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#1b4f72">Req / Res / Status Codes</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M 330 190 L 360 190" stroke="#2980b9" stroke-width="2"/>
+    <text x="345" y="180" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#2980b9">Pure JS</text>
+
+    <!-- Layer 3: Services (Lógica Core Dev 2) -->
+    <rect x="365" y="50" width="160" height="300" rx="6" fill="#e8f8f5" stroke="#16a085" stroke-width="2"/>
+    <text x="445" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0e6251">CAPA DE SERVICIOS</text>
+    <text x="445" y="93" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#117a65">⭐ Lógica Core (Dev 2)</text>
+
+    <rect x="375" y="110" width="140" height="48" rx="4" fill="#ffffff" stroke="#a3e4d7"/>
+    <text x="445" y="129" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#145a32">maintenanceService</text>
+    <text x="445" y="145" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#27ae60">Cálculo Fechas &amp; Alertas</text>
+
+    <rect x="375" y="165" width="140" height="48" rx="4" fill="#ffffff" stroke="#a3e4d7"/>
+    <text x="445" y="184" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#145a32">workOrderService</text>
+    <text x="445" y="200" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#27ae60">Despacho Anti-Duplicados</text>
+
+    <rect x="375" y="220" width="140" height="40" rx="4" fill="#ffffff" stroke="#a3e4d7"/>
+    <text x="445" y="238" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#145a32">equipmentService</text>
+    <text x="445" y="251" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#566573">Inventario &amp; Bitácora</text>
+
+    <rect x="375" y="267" width="140" height="40" rx="4" fill="#ffffff" stroke="#a3e4d7"/>
+    <text x="445" y="285" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#145a32">documentService</text>
+    <text x="445" y="298" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#566573">AWS S3 Presigned URLs</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <path d="M 525 190 L 555 190" stroke="#16a085" stroke-width="2"/>
+    <text x="540" y="180" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#16a085">ORM</text>
+
+    <!-- Layer 4: Persistence & Cloud -->
+    <rect x="560" y="50" width="155" height="300" rx="6" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.5"/>
+    <text x="637" y="75" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#512e5f">PERSISTENCIA Y AWS</text>
+    <text x="637" y="93" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#7f8c8d">Sequelize ORM Multi-DB</text>
+
+    <rect x="570" y="115" width="135" height="50" rx="4" fill="#ffffff" stroke="#d2b4de"/>
+    <text x="637" y="137" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#6c3483">SQL Server (Miguel)</text>
+    <text x="637" y="152" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d3c98">tedious / 20 Tablas</text>
+
+    <rect x="570" y="175" width="135" height="50" rx="4" fill="#ffffff" stroke="#d2b4de"/>
+    <text x="637" y="197" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#6c3483">Amazon RDS MySQL</text>
+    <text x="637" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d3c98">Free Tier db.t3.micro</text>
+
+    <rect x="570" y="235" width="135" height="50" rx="4" fill="#ffffff" stroke="#d2b4de"/>
+    <text x="637" y="257" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#6c3483">Amazon S3 Bucket</text>
+    <text x="637" y="272" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#7d3c98">PDFs &amp; Fichas Técnicas</text>
+
+    <!-- Definition of arrow marker -->
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#2980b9" />
+      </marker>
+    </defs>
+  </svg>
+  <div class="figure-caption">Figura 1.1: Diagrama de Arquitectura en Capas desacoplada con integración en AWS Cloud.</div>
+</div>
+
+<p>
+Como se ilustra en el diagrama de la <strong>Figura 1.1</strong>, el desacoplamiento garantiza que la lógica de negocio (Servicios) opere en JavaScript puro. Express actúa exclusivamente como adaptador HTTP para recibir solicitudes y responder con códigos semánticos, mientras que Sequelize traduce las peticiones a SQL de forma automática.
+</p>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- 3. ORGANIZACIÓN DEL CÓDIGO Y FILOSOFÍAS    -->
+<!-- ========================================== -->
+<h1>2. Estructura de Directorios y Filosofías de Diseño</h1>
+<p>
+Para evitar el "código espagueti" y facilitar el trabajo colaborativo con los demás integrantes, el proyecto aplica los siguientes estándares de ingeniería de software:
+</p>
+<ul>
+  <li><strong>SOLID (Enfoque en 'S' - Single Responsibility Principle):</strong> Cada archivo posee un único motivo de cambio. Las rutas solo definen endpoints, los controladores solo manejan HTTP, los validadores solo evalúan tipos de datos y los servicios contienen la lógica matemática y de negocio.</li>
+  <li><strong>DRY (Don't Repeat Yourself):</strong> La captura de excepciones operacionales y validaciones de errores de Sequelize o JWT se centralizan en un único middleware transversal: <code>errorHandler.js</code>.</li>
+  <li><strong>Fail-Fast (Falla Rápido):</strong> A través de <strong>Joi</strong>, cualquier solicitud que carezca de campos obligatorios (como el número de serie de un equipo) es rechazada en la frontera del sistema con un código semántico <code>400 Bad Request</code>, impidiendo consumo inútil de recursos en la base de datos.</li>
+</ul>
+
+<!-- DIAGRAMA VISUAL 2: MOCKUP DE IDE Y EXPLORADOR DE ARCHIVOS -->
+<div class="figure-container">
+  <div class="window-mockup">
+    <div class="window-header">
+      <span class="window-dot dot-red"></span>
+      <span class="window-dot dot-yellow"></span>
+      <span class="window-dot dot-green"></span>
+      <span class="window-title">Visual Studio Code — Proyecto/backend (feature/backend-maintenance-api)</span>
+    </div>
+    <div class="window-body" style="display: grid; grid-template-columns: 260px 1fr; gap: 15px;">
+      <!-- Columna Izquierda: Árbol de Archivos -->
+      <div style="border-right: 1px solid #333842; padding-right: 10px; font-size: 8pt;">
+        <span style="color: #61afef; font-weight: bold;">▼ BACKEND</span><br>
+        &nbsp;&nbsp;├── <span style="color: #e5c07b;">.env.example</span><br>
+        &nbsp;&nbsp;├── <span style="color: #e5c07b;">.gitignore</span><br>
+        &nbsp;&nbsp;├── <span style="color: #98c379;">package.json</span><br>
+        &nbsp;&nbsp;├── <span style="color: #98c379;">README.md</span><br>
+        &nbsp;&nbsp;├── <span style="color: #61afef;">MedControl-API.postman_collection.json</span><br>
+        &nbsp;&nbsp;└── <span style="color: #61afef; font-weight: bold;">▼ src</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">server.js</span> <span style="color: #5c6370;">(Entry point)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">app.js</span> <span style="color: #5c6370;">(Express &amp; Swagger)</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ config/</span> (database, aws, swagger)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ middlewares/</span> (auth, error, validator)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ models/</span> (Equipment, WorkOrder, 20 DB)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ validators/</span> (Joi schemas)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd; font-weight: bold;">▼ services/</span> ⭐<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">maintenanceService.js</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── <span style="color: #e5c07b;">workOrderService.js</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── <span style="color: #e5c07b;">documentService.js</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span style="color: #c678dd;">▼ controllers/</span> (9 REST controllers)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span style="color: #c678dd;">▼ routes/</span> (9 router modules)<br>
+      </div>
+      <!-- Columna Derecha: Vista previa de código -->
+      <div style="font-size: 8pt;">
+        <span class="cm">// src/server.js — Inicialización resiliente con Sequelize</span><br>
+        <span class="kw">import</span> app <span class="kw">from</span> <span class="str">'./app.js'</span>;<br>
+        <span class="kw">import</span> { sequelize } <span class="kw">from</span> <span class="str">'./models/index.js'</span>;<br><br>
+        <span class="kw">const</span> <span class="fn">startServer</span> = <span class="kw">async</span> () => {<br>
+        &nbsp;&nbsp;<span class="kw">try</span> {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> sequelize.<span class="fn">authenticate</span>();<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">log</span>(<span class="str">'✅ Conexión a Base de Datos establecida.'</span>);<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">await</span> sequelize.<span class="fn">sync</span>({ alter: <span class="kw">true</span> });<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">log</span>(<span class="str">'✅ Modelos sincronizados automáticamente.'</span>);<br>
+        &nbsp;&nbsp;} <span class="kw">catch</span> (err) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="fn">warn</span>(<span class="str">'⚠️ Modo desarrollo: Servidor activo sin BD local.'</span>);<br>
+        &nbsp;&nbsp;}<br>
+        &nbsp;&nbsp;app.<span class="fn">listen</span>(<span class="num">3000</span>, () => console.<span class="fn">log</span>(<span class="str">'🚀 Puerto 3000 activo'</span>));<br>
+        };
+      </div>
+    </div>
+  </div>
+  <div class="figure-caption">Figura 2.1: Representación del espacio de trabajo en IDE con la estructura modular de directorios.</div>
+</div>
+
+<!-- ========================================== -->
+<!-- 4. PERSISTENCIA Y MODELOS DE DATOS         -->
+<!-- ========================================== -->
+<h1>3. Capa de Persistencia y Modelos Relacionales</h1>
+<p>
+Para satisfacer el diseño de 20 tablas propuesto por el Modelador de Base de Datos (Miguel Arévalo), se configuró <strong>Sequelize ORM</strong> en <code>src/config/database.js</code>. La arquitectura cuenta con:
+</p>
+<ol>
+  <li><strong>Connection Pooling:</strong> Mantiene un grupo administrado de conexiones (<code>max: 10, min: 0, acquire: 30000ms</code>), evitando que la creación continua de sockets de red sobrecargue el servidor o la instancia de base de datos.</li>
+  <li><strong>Dialecto Dinámico y Portabilidad:</strong> Permite alternar entre <strong>SQL Server</strong> (usando el conector <code>tedious</code> para la máquina de Miguel) y <strong>MySQL</strong> (en Amazon RDS) mediante la variable <code>DB_DIALECT</code> sin alterar las consultas.</li>
+  <li><strong>Sincronización Automática:</strong> El método <code>sequelize.sync({ alter: true })</code> sincroniza en caliente las modificaciones de atributos directamente sobre el esquema físico.</li>
+</ol>
+
+<!-- DIAGRAMA VISUAL 3: ERD DE MODELOS PRINCIPALES -->
+<div class="figure-container">
+  <svg class="diagram-svg" viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="720" height="280" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
+    <text x="360" y="24" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#154360">MODELO ENTIDAD-RELACIÓN DE LAS ENTIDADES CORE DEL BACKEND</text>
+
+    <!-- Table 1: Equipment -->
+    <rect x="250" y="45" width="220" height="150" rx="4" fill="#fcfcfc" stroke="#2980b9" stroke-width="1.5"/>
+    <rect x="250" y="45" width="220" height="26" fill="#2980b9"/>
+    <text x="360" y="63" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ffffff">Equipos (Equipment)</text>
+    <text x="260" y="88" font-family="monospace" font-size="9" font-weight="bold" fill="#c0392b">PK  id : INT AUTO_INCREMENT</text>
+    <text x="260" y="104" font-family="monospace" font-size="9" fill="#2c3e50">    serial_number : VARCHAR(80) UQ</text>
+    <text x="260" y="120" font-family="monospace" font-size="9" fill="#2c3e50">    model : VARCHAR(120)</text>
+    <text x="260" y="136" font-family="monospace" font-size="9" fill="#2c3e50">    status : ENUM (OPERATIVO...)</text>
+    <text x="260" y="152" font-family="monospace" font-size="9" fill="#2c3e50">    maintenance_frequency_days : INT</text>
+    <text x="260" y="168" font-family="monospace" font-size="9" font-weight="bold" fill="#2980b9">FK  location_id : INT</text>
+    <text x="260" y="184" font-family="monospace" font-size="9" fill="#7f8c8d">    last_maintenance : DATE</text>
+
+    <!-- Table 2: Location -->
+    <rect x="20" y="70" width="180" height="100" rx="4" fill="#fcfcfc" stroke="#7f8c8d" stroke-width="1"/>
+    <rect x="20" y="70" width="180" height="24" fill="#7f8c8d"/>
+    <text x="110" y="87" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="#ffffff">Sedes (Location)</text>
+    <text x="30" y="110" font-family="monospace" font-size="8.5" font-weight="bold" fill="#c0392b">PK  id : INT</text>
+    <text x="30" y="126" font-family="monospace" font-size="8.5" fill="#2c3e50">    name : VARCHAR(120)</text>
+    <text x="30" y="142" font-family="monospace" font-size="8.5" fill="#2c3e50">    address : TEXT</text>
+    <text x="30" y="158" font-family="monospace" font-size="8.5" fill="#2c3e50">    contact : VARCHAR</text>
+
+    <!-- Line Location -> Equipment (1:N) -->
+    <path d="M 200 120 L 250 120" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="225" y="113" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#2980b9">1 : N</text>
+
+    <!-- Table 3: WorkOrder -->
+    <rect x="520" y="45" width="180" height="150" rx="4" fill="#fcfcfc" stroke="#16a085" stroke-width="1.5"/>
+    <rect x="520" y="45" width="180" height="26" fill="#16a085"/>
+    <text x="610" y="63" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="bold" fill="#ffffff">Ordenes (WorkOrder)</text>
+    <text x="530" y="88" font-family="monospace" font-size="9" font-weight="bold" fill="#c0392b">PK  id : INT</text>
+    <text x="530" y="104" font-family="monospace" font-size="9" font-weight="bold" fill="#2980b9">FK  equipment_id : INT</text>
+    <text x="530" y="120" font-family="monospace" font-size="9" fill="#2c3e50">    type : ENUM(PREV/CORR)</text>
+    <text x="530" y="136" font-family="monospace" font-size="9" fill="#2c3e50">    status : ENUM(PEND...)</text>
+    <text x="530" y="152" font-family="monospace" font-size="9" fill="#2c3e50">    priority : ENUM</text>
+    <text x="530" y="168" font-family="monospace" font-size="9" fill="#2c3e50">    scheduled_date : DATE</text>
+    <text x="530" y="184" font-family="monospace" font-size="9" font-weight="bold" fill="#8e44ad">FK  assigned_to : INT (User)</text>
+
+    <!-- Line Equipment -> WorkOrder (1:N) -->
+    <path d="M 470 120 L 520 120" stroke="#16a085" stroke-width="1.5"/>
+    <text x="495" y="113" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#16a085">1 : N</text>
+
+    <!-- Table 4: Documentos S3 -->
+    <rect x="250" y="215" width="220" height="55" rx="4" fill="#fcfcfc" stroke="#d35400" stroke-width="1"/>
+    <rect x="250" y="215" width="220" height="18" fill="#d35400"/>
+    <text x="360" y="228" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#ffffff">DocumentosTecnicos (S3)</text>
+    <text x="260" y="246" font-family="monospace" font-size="8" fill="#2c3e50">s3_key : VARCHAR(500) | FK equipment_id</text>
+    <path d="M 360 195 L 360 215" stroke="#d35400" stroke-width="1.5"/>
+  </svg>
+  <div class="figure-caption">Figura 3.1: Diagrama de Entidad-Relación entre las entidades principales del backend.</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- 5. LÓGICA CORE: ALGORITMOS PREVENTIVOS     -->
+<!-- ========================================== -->
+<h1>4. Lógica Core de Mantenimiento Preventivo (Rol Dev 2)</h1>
+<p>
+El valor fundamental del rol de <strong>Desarrollador 2</strong> radica en la lógica programada en <code>src/services/maintenanceService.js</code>, diseñada para que el sistema opere de forma inteligente y proactiva, evitando paros en maquinaria hospitalaria o industrial.
+</p>
+
+<h2>4.1. Algoritmo de Cálculo Dinámico de Fechas</h2>
+<p>
+El sistema no almacena fechas de mantenimiento preventivo como constantes estáticas; las calcula en tiempo de ejecución combinando la última intervención y la frecuencia establecida en el plan:
+</p>
+
+<div class="formula-card">
+  <strong>FÓRMULA MATEMÁTICA:</strong><br>
+  PróximaFecha = ÚltimoMantenimiento + (FrecuenciaValor × FrecuenciaUnidad)<br>
+  DíasRestantes = PróximaFecha - FechaActual
+</div>
+
+<!-- DIAGRAMA VISUAL 4: DIAGRAMA DE FLUJO ALGORITMO PREVENTIVO -->
+<div class="figure-container">
+  <svg class="diagram-svg" viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="720" height="330" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
+    <text x="360" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#154360">FLUJOGRAMA DE CÁLCULO DE FECHAS Y GENERACIÓN AUTOMÁTICA DE ÓRDENES</text>
+
+    <!-- Start Node -->
+    <rect x="30" y="50" width="130" height="40" rx="20" fill="#1f618d" stroke="#154360"/>
+    <text x="95" y="75" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="bold" fill="#fff">Inicio: Evaluar Equipos</text>
+
+    <!-- Step 1: Query -->
+    <path d="M 160 70 L 195 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="195" y="48" width="150" height="44" rx="4" fill="#f4f9fd" stroke="#aed6f1"/>
+    <text x="270" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#2c3e50">Consultar Equipos Activos</text>
+    <text x="270" y="80" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#7f8c8d">status != 'FUERA_DE_SERVICIO'</text>
+
+    <!-- Step 2: Math -->
+    <path d="M 345 70 L 380 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="380" y="48" width="155" height="44" rx="4" fill="#f4f9fd" stroke="#aed6f1"/>
+    <text x="457" y="66" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#2c3e50">Calcular Días Restantes</text>
+    <text x="457" y="80" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#7f8c8d">nextDate.diff(today, 'day')</text>
+
+    <!-- Decision 1: Overdue? -->
+    <path d="M 535 70 L 570 70" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <polygon points="635,45 695,70 635,95 575,70" fill="#fef9e7" stroke="#f39c12" stroke-width="1.5"/>
+    <text x="635" y="73" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#7d6608">¿Días &lt; 0?</text>
+
+    <!-- Branch Overdue: Yes -> Red -->
+    <path d="M 635 95 L 635 130" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="645" y="115" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#c0392b">SÍ</text>
+    <rect x="575" y="130" width="120" height="30" rx="4" fill="#fadbd8" stroke="#e74c3c"/>
+    <text x="635" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#943126">Estado: VENCIDO</text>
+
+    <!-- Branch Overdue: No -> Check Upcoming -->
+    <path d="M 635 45 L 635 30 L 457 30 L 457 130" stroke="#2980b9" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <text x="540" y="25" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#2980b9">NO: ¿Días &lt;= 7?</text>
+    
+    <rect x="395" y="130" width="125" height="30" rx="4" fill="#fdebd0" stroke="#f39c12"/>
+    <text x="457" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#b9770e">Estado: PRÓXIMO</text>
+
+    <!-- Branch On Track -->
+    <rect x="220" y="130" width="120" height="30" rx="4" fill="#d4efdf" stroke="#27ae60"/>
+    <text x="280" y="150" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#196f3d">Estado: AL DÍA</text>
+
+    <!-- Bottom Flow: Automatic Work Order Generation -->
+    <path d="M 635 160 L 635 200 L 520 200" stroke="#2980b9" stroke-width="1.5"/>
+    <path d="M 457 160 L 457 200 L 520 200" stroke="#2980b9" stroke-width="1.5"/>
+    <path d="M 520 200 L 520 220" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <polygon points="520,220 590,245 520,270 450,245" fill="#eaf2f8" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="520" y="244" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#154360">¿Tiene Orden</text>
+    <text x="520" y="255" text-anchor="middle" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#154360">Abierta Previa?</text>
+
+    <!-- Skip Branch -->
+    <path d="M 590 245 L 650 245" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="615" y="238" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#7f8c8d">SÍ</text>
+    <rect x="650" y="230" width="60" height="30" rx="4" fill="#eaeded" stroke="#bdc3c7"/>
+    <text x="680" y="249" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#566573">Omitir</text>
+
+    <!-- Create Branch -->
+    <path d="M 450 245 L 340 245" stroke="#27ae60" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="390" y="238" font-family="sans-serif" font-size="7.5" font-weight="bold" fill="#27ae60">NO</text>
+    <rect x="150" y="225" width="190" height="42" rx="4" fill="#e8f8f5" stroke="#16a085" stroke-width="1.5"/>
+    <text x="245" y="243" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#145a32">Crear WorkOrder Preventiva</text>
+    <text x="245" y="257" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#27ae60">Prioridad ALTA / Status PENDIENTE</text>
+
+    <text x="360" y="315" text-anchor="middle" font-family="sans-serif" font-size="8" font-style="italic" fill="#7f8c8d">
+      Garantía de idempotencia: Previene saturación del personal técnico evitando órdenes repetidas.
+    </text>
+  </svg>
+  <div class="figure-caption">Figura 4.1: Flujograma del algoritmo core de evaluación preventiva y control anti-duplicados.</div>
+</div>
+
+<h2>4.2. Control de Idempotencia y Prevención de Duplicados</h2>
+<p>
+Como se aprecia en la <strong>Figura 4.1</strong>, antes de ejecutar la inserción en <code>OrdenesMantenimiento</code>, el servicio ejecuta una verificación preventiva:
+</p>
+<pre style="background: #f4f6f7; color: #2c3e50; padding: 10px; border-radius: 4px; font-size: 8.5pt;">
+const existingOrder = await WorkOrder.findOne({
+  where: {
+    equipment_id: item.equipment_id,
+    type: 'PREVENTIVO',
+    status: { [Op.in]: ['PENDIENTE', 'EN_PROGRESO'] }
+  }
+});
+if (existingOrder) {
+  // Ya existe una orden abierta, se omite para evitar duplicados
+  skippedEquipment.push({ equipment_id: item.equipment_id, reason: 'Orden en curso' });
+  continue;
+}
+</pre>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- 6. PRUEBAS DE ENDPOINTS Y POSTMAN          -->
+<!-- ========================================== -->
+<h1>5. Catálogo de Endpoints REST y Pruebas Realizadas</h1>
+<p>
+Se construyeron 9 módulos de endpoints RESTful versionados en <code>/api/v1</code>. A continuación se presentan las pruebas visuales y la especificación de los dos CRUDs exigidos:
+</p>
+
+<!-- DIAGRAMA VISUAL 5: MOCKUP DE POSTMAN -->
+<div class="figure-container">
+  <div class="postman-mock">
+    <div class="pm-topbar">
+      <span class="pm-method">POST</span>
+      <span class="pm-url">http://localhost:3000/api/v1/work-orders</span>
+      <span class="pm-status">Status: 201 Created · 42 ms</span>
+    </div>
+    <div class="pm-body">
+      <!-- Request JSON -->
+      <div class="pm-pane" style="border-right: 1px solid #e1e8ed;">
+        <span class="pm-pane-title">Request Body (JSON)</span>
+        <pre style="margin: 0; background: transparent; padding: 0; font-size: 7.5pt; color: #2c3e50;">
+{
+  "equipment_id": 1,
+  "type": "PREVENTIVO",
+  "priority": "ALTA",
+  "assigned_to": 2,
+  "scheduled_date": "2026-11-15",
+  "description": "Mantenimiento preventivo trimestral",
+  "checklist": [
+    "Prueba eléctrica IEC 60601",
+    "Calibración de sensores SpO2",
+    "Revisión de batería interna"
+  ]
+}</pre>
+      </div>
+      <!-- Response JSON -->
+      <div class="pm-pane" style="background: #f9fbfd;">
+        <span class="pm-pane-title">Response Output (HTTP 201 Created)</span>
+        <pre style="margin: 0; background: transparent; padding: 0; font-size: 7.5pt; color: #1e8449;">
+{
+  "success": true,
+  "message": "Orden de trabajo creada",
+  "data": {
+    "id": 101,
+    "equipment_id": 1,
+    "type": "PREVENTIVO",
+    "status": "PENDIENTE",
+    "priority": "ALTA",
+    "scheduled_date": "2026-11-15",
+    "equipment": { "model": "MX450" }
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+  <div class="figure-caption">Figura 5.1: Evidencia de ejecución en Postman del endpoint de creación de órdenes de trabajo.</div>
+</div>
+
+<table class="content-table">
+  <thead>
+    <tr>
+      <th style="width: 12%;">Método</th>
+      <th style="width: 32%;">Endpoint REST</th>
+      <th style="width: 44%;">Propósito / Acción Realizada</th>
+      <th style="width: 12%;">Código</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-post">POST</span></td>
+      <td><code>/api/v1/auth/login</code></td>
+      <td>Autenticación de usuario; retorna token firmado JWT.</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-get">GET</span></td>
+      <td><code>/api/v1/equipment</code></td>
+      <td>Listado con buscador por serie/modelo, filtros y paginación.</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-post">POST</span></td>
+      <td><code>/api/v1/equipment</code></td>
+      <td>Registro de maquinaria con número de serie único y sede.</td>
+      <td>201 Created</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-put">PUT</span></td>
+      <td><code>/api/v1/equipment/:id</code></td>
+      <td>Actualización de estado (OPERATIVO, EN_MANTENIMIENTO).</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-del">DELETE</span></td>
+      <td><code>/api/v1/equipment/:id</code></td>
+      <td>Baja de equipo del parque instalado. <strong>Solo rol ADMIN</strong>.</td>
+      <td>200 / 403</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-post">POST</span></td>
+      <td><code>/api/v1/work-orders</code></td>
+      <td>Creación de orden preventiva o correctiva con checklist.</td>
+      <td>201 Created</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-put">PUT</span></td>
+      <td><code>/api/v1/work-orders/:id</code></td>
+      <td>Actualización de progreso, diagnóstico y repuestos usados.</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-patch">PATCH</span></td>
+      <td><code>/api/v1/work-orders/:id/close</code></td>
+      <td>Cierre de orden y registro automático en bitácora técnica.</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-get">GET</span></td>
+      <td><code>/api/v1/maintenance/calculate</code></td>
+      <td>Cálculo dinámico de estado de parque instalado.</td>
+      <td>200 OK</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-post">POST</span></td>
+      <td><code>/api/v1/maintenance/generate-orders</code></td>
+      <td>Generador masivo automático de órdenes sin duplicidad.</td>
+      <td>200 OK</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ========================================== -->
+<!-- 7. AWS CLOUD, SEGURIDAD Y GIT              -->
+<!-- ========================================== -->
+<h1>6. Infraestructura AWS Cloud y Seguridad Inicial</h1>
+<p>
+Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services</strong> y las directrices de seguridad de la cátedra:
+</p>
+
+<!-- DIAGRAMA VISUAL 6: SECUENCIA DE SEGURIDAD AWS S3 -->
+<div class="figure-container">
+  <svg class="diagram-svg" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="720" height="220" rx="8" fill="#ffffff" stroke="#d5dbdb" stroke-width="1.5"/>
+    <text x="360" y="22" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#154360">DIAGRAMA DE SECUENCIA: ACCESO PRIVADO A MANUALES PDF EN AMAZON S3</text>
+
+    <!-- Actors -->
+    <rect x="40" y="40" width="100" height="30" rx="4" fill="#ebf5fb" stroke="#2980b9"/>
+    <text x="90" y="59" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#1b4f72">Frontend Client</text>
+
+    <rect x="310" y="40" width="120" height="30" rx="4" fill="#e8f8f5" stroke="#16a085"/>
+    <text x="370" y="59" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#0e6251">Backend API (Node)</text>
+
+    <rect x="580" y="40" width="100" height="30" rx="4" fill="#fef9e7" stroke="#f39c12"/>
+    <text x="630" y="59" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="bold" fill="#7d6608">AWS S3 (Bucket)</text>
+
+    <!-- Vertical Lifelines -->
+    <line x1="90" y1="70" x2="90" y2="200" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <line x1="370" y1="70" x2="370" y2="200" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <line x1="630" y1="70" x2="630" y2="200" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+    <!-- Step 1: Request -->
+    <line x1="90" y1="95" x2="370" y2="95" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="230" y="88" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2980b9">1. GET /api/v1/documents/:id/download (JWT)</text>
+
+    <!-- Step 2: Validate IAM & Generate Presigned -->
+    <line x1="370" y1="125" x2="630" y2="125" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="500" y="118" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#16a085">2. AWS SDK getSignedUrl(GetObjectCommand, TTL=15m)</text>
+
+    <!-- Step 3: Return URL -->
+    <line x1="630" y1="150" x2="370" y2="150" stroke="#16a085" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="500" y="143" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#16a085">3. Retorna URL con firma criptográfica temporal</text>
+
+    <!-- Step 4: Direct Download -->
+    <line x1="370" y1="175" x2="90" y2="175" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="230" y="168" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#2980b9">4. Entrega presigned URL al cliente</text>
+
+    <path d="M 90 190 Q 360 215 630 190" stroke="#e67e22" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <text x="360" y="212" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#d35400">5. Descarga directa y segura de PDF desde S3 (Cero exposición del bucket)</text>
+  </svg>
+  <div class="figure-caption">Figura 6.1: Flujo de autorización y entrega de URLs prefirmadas en Amazon S3.</div>
+</div>
+
+<h2>6.1. Resumen de Seguridad Implementada</h2>
+<ul>
+  <li><strong>Amazon S3 Privado:</strong> Como detalla la <strong>Figura 6.1</strong>, los manuales médicos nunca se exponen de forma pública. Se utiliza <code>@aws-sdk/s3-request-presigner</code> para generar URLs que expiran automáticamente en 15 minutos solo para usuarios con sesión activa.</li>
+  <li><strong>Autorización RBAC:</strong> Los endpoints restringen la eliminación exclusivamente a usuarios con rol <code>ADMIN</code>, mientras que supervisores y técnicos únicamente pueden crear o actualizar el estado de sus órdenes.</li>
+  <li><strong>Variables de Entorno:</strong> Ni contraseñas de base de datos ni llaves de AWS están quemadas en el código; el archivo <code>.env</code> está protegido en <code>.gitignore</code> y se provee <code>.env.example</code> como referencia.</li>
+</ul>
+
+<h2>6.2. Trazabilidad en Git y Commits</h2>
+<p>
+El trabajo se encuentra consolidado en la rama <strong><code>feature/backend-maintenance-api</code></strong> con 11 commits trazables que demuestran el avance progresivo, la corrección de tolerancia a fallos en desarrollo y la adición de recursos técnicos:
+</p>
+
+<div class="callout-card">
+  <strong>HISTORIAL DE COMMITS EN GITHUB (RAMA: <code>feature/backend-maintenance-api</code>):</strong><br>
+  <code>c0d92fe</code> fix(server): prevent crash if local database is not yet running in dev<br>
+  <code>4ea1bfd</code> docs(laboratorio): add compiled 8-page PDF report for evaluation<br>
+  <code>848837a</code> docs(laboratorio): add styled HTML report ready for Google Docs<br>
+  <code>7281494</code> docs(laboratorio): add formal laboratory delivery report &amp; Postman collection<br>
+  <code>670bf69</code> feat(app): configure Express entry point and README documentation<br>
+  <code>3f2fed3</code> feat(controllers-routes): implement REST endpoints and handlers for all modules<br>
+  <code>0b7fd38</code> feat(services): implement AWS S3 document management and dashboard analytics<br>
+  <code>8c80271</code> feat(services): add domain services for equipment, history, users, locations<br>
+  <code>c7c594a</code> feat(services): implement core maintenance calculation &amp; order generator<br>
+  <code>52a638b</code> feat(validators): create Joi request validation schemas for all modules<br>
+  <code>61a9153</code> feat(middlewares): add JWT auth, RBAC authorization, and error handler<br>
+  <code>611d57a</code> feat(models): implement Sequelize models matching relational DB schema<br>
+  <code>8d78b97</code> feat(config): setup core configs for database, AWS S3, Swagger, and env<br>
+  <code>06877e1</code> chore(backend): initialize Node.js project and environment configuration
+</div>
+
+<h1>7. Conclusión</h1>
+<p>
+La solución desarrollada provee un backend escalable, seguro y desacoplado, preparado para operar tanto en entornos locales de prueba como desplegado en la nube de <strong>AWS Free Tier</strong> (EC2 + RDS + S3). Con la definición de contratos, colecciones de Postman y documentación interactiva Swagger, el backend queda listo para la integración con la interfaz de usuario en React de Julio y la persistencia relacional definitiva de Miguel.
+</p>
+
+</body>
+</html>

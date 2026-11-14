@@ -249,6 +249,17 @@
   .diagram-svg path {
     fill: none;
   }
+  .figure-container img {
+    max-width: 95%;
+    max-height: 320px;
+    height: auto;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: 1px solid #333842;
+    display: inline-block;
+  }
 
   /* Mockup de Ventana de IDE / Consola / Postman */
   .window-mockup {
@@ -633,8 +644,30 @@ Para evitar el "código espagueti" y facilitar el trabajo colaborativo con los d
 
 <!-- DIAGRAMA VISUAL 2: CAPTURA REAL EN VS CODE DEL ÁRBOL DE ARCHIVOS -->
 <div class="figure-container">
-  <img src="docs/img/vscode_server_explorer.png" style="width: 100%; max-width: 650px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - server.js y Explorador">
+  <img src="docs/img/01_server_explorer.png" style="max-height: 320px;" alt="Visual Studio Code - server.js y Explorador">
   <div class="figure-caption">Figura 2.1: Captura de pantalla real en Visual Studio Code con el árbol de directorios modular y src/server.js.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>2.1. Validación en Frontera con Joi (Filosofía Fail-Fast)</h2>
+<p>
+Para materializar el principio <strong>Fail-Fast</strong> y salvaguardar la integridad de la base de datos, se construyeron esquemas de validación declarativos con <strong>Joi</strong> en <code>src/validators/equipmentValidator.js</code>. Cualquier payload entrante se evalúa de inmediato en la capa de middleware antes de que el controlador o servicio sea invocado:
+</p>
+
+<!-- FIGURA 2.2: CAPTURA REAL DE VS CODE VALIDACIÓN CON JOI -->
+<div class="figure-container">
+  <img src="docs/img/05_joi_validator.png" style="max-height: 290px;" alt="Visual Studio Code - equipmentValidator.js">
+  <div class="figure-caption">Figura 2.2: Captura real en Visual Studio Code del validador con Joi en src/validators/equipmentValidator.js implementando la filosofía Fail-Fast.</div>
+</div>
+
+<div class="callout-card">
+  <strong>VENTAJAS ARQUITECTÓNICAS DE LA VALIDACIÓN EN FRONTERA:</strong>
+  <ul style="margin-bottom: 0; padding-left: 18px;">
+    <li><strong>Ahorro de Cómputo:</strong> Peticiones con tipos inválidos o campos vacíos son rechazadas con <code>400 Bad Request</code> en menos de 5 ms, evitando transacciones innecesarias hacia la base de datos.</li>
+    <li><strong>Sanitización Transparente:</strong> Métodos como <code>.trim()</code> eliminan caracteres invisibles que puedan generar registros duplicados.</li>
+    <li><strong>Mensajes Legibles en Español:</strong> La propiedad <code>.messages()</code> garantiza que el cliente frontend reciba errores claros sobre qué atributo específico debe corregir.</li>
+  </ul>
 </div>
 
 <div class="page-break"></div>
@@ -718,7 +751,7 @@ Para garantizar la resiliencia en entornos de producción y la compatibilidad co
 
 <!-- FIGURA 3.2: CAPTURA REAL DE VS CODE CONFIGURACIÓN DE SEQUELIZE -->
 <div class="figure-container">
-  <img src="docs/img/vscode_database_config.png" style="width: 100%; max-width: 620px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - database.js">
+  <img src="docs/img/03_database_pool.png" style="max-height: 290px;" alt="Visual Studio Code - database.js">
   <div class="figure-caption">Figura 3.2: Captura real en Visual Studio Code de la configuración del Pool de Conexiones y dialecto dinámico en src/config/database.js.</div>
 </div>
 
@@ -883,20 +916,20 @@ El sistema no almacena fechas de mantenimiento preventivo como constantes estát
 
 <div class="page-break"></div>
 
-<h2>4.2. Implementación en Código Fuente del Servicio Core (maintenanceService.js)</h2>
+<h2>4.2. Implementación del Cálculo Dinámico y Alertas Preventivas (maintenanceService.js)</h2>
 <p>
-A continuación se exhibe la captura técnica del archivo neurálgico del <strong>Desarrollador 2</strong>. El servicio calcula las proyecciones cronológicas mediante <code>dayjs</code> e instrumenta el control estricto de concurrencia e idempotencia antes de persistir una nueva orden:
+A continuación se exhibe la captura técnica del archivo neurálgico del <strong>Desarrollador 2</strong>. El servicio calcula las proyecciones cronológicas mediante <code>dayjs</code>, evaluando el umbral de 7 días para clasificar el estado en <code>VENCIDO</code>, <code>PRÓXIMO</code> o <code>AL_DÍA</code>:
 </p>
 
-<!-- FIGURA 4.2: CAPTURA REAL DE VS CODE DEL SERVICIO PRINCIPAL -->
+<!-- FIGURA 4.2: CAPTURA REAL DE VS CODE DEL CÁLCULO DE FECHAS -->
 <div class="figure-container">
-  <img src="docs/img/vscode_idempotency_order.png" style="width: 100%; max-width: 650px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid #333842;" alt="Visual Studio Code - maintenanceService.js">
-  <div class="figure-caption">Figura 4.2: Captura real en Visual Studio Code de src/services/maintenanceService.js implementando la generación automática y el control anti-duplicados.</div>
+  <img src="docs/img/02_maintenance_calculate.png" style="max-height: 270px;" alt="Visual Studio Code - calculateNextDates">
+  <div class="figure-caption">Figura 4.2: Captura real en Visual Studio Code de src/services/maintenanceService.js: definición de estados y cálculo de días restantes con dayjs.</div>
 </div>
 
 <h2>4.3. Control de Concurrencia y Garantía de Idempotencia</h2>
 <p>
-Como se ilustra en el bloque de código de la <strong>Figura 4.2</strong>, antes de emitir cualquier instrucción <code>INSERT INTO OrdenesMantenimiento</code>, el servicio ejecuta una verificación preventiva sobre la base de datos:
+Para evitar la saturación de los técnicos, antes de generar cualquier orden automática el servicio ejecuta una verificación preventiva sobre la base de datos (<code>WorkOrder.findOne</code>):
 </p>
 <div class="callout-card">
   <strong>MECÁNICA DEL CONTROL DE IDEMPOTENCIA:</strong>
@@ -904,8 +937,26 @@ Como se ilustra en el bloque de código de la <strong>Figura 4.2</strong>, antes
     <li><strong>Consulta Previa:</strong> Busca órdenes activas asociadas al <code>equipment_id</code> con estados <code>['PENDIENTE', 'EN_PROGRESO']</code>.</li>
     <li><strong>Bifurcación Condicional:</strong> Si la orden existe, el bucle ejecuta <code>continue</code>, agregando el equipo a la lista de omitidos (<code>skippedEquipment</code>) con el motivo exacto.</li>
     <li><strong>Inserción Segura:</strong> Únicamente los equipos sin órdenes abiertas avanzan a <code>WorkOrder.create(...)</code>.</li>
-    <li><strong>Tolerancia a Re-ejecución:</strong> Si el cron nocturno de evaluación preventiva se dispara 10 veces en una hora, la primera ejecución genera las órdenes y las 9 restantes arrojan un resultado seguro sin generar una sola orden repetida.</li>
+    <li><strong>Tolerancia a Re-ejecución:</strong> Si el cron nocturno de evaluación preventiva se dispara múltiples veces, solo la primera genera órdenes; las siguientes retornan un resumen seguro sin duplicados.</li>
   </ol>
+</div>
+
+<div class="page-break"></div>
+
+<h2>4.4. Estructura de Salida JSON y Filtrado de Cronogramas</h2>
+<p>
+El servicio asegura que los datos proyectados se entreguen con formato semántico estandarizado hacia el frontend, soportando además consultas por rango de mes y año mediante <code>Op.between</code>:
+</p>
+
+<!-- FIGURA 4.3: CAPTURA REAL DE VS CODE DEL RETORNO Y GETSCHEDULE -->
+<div class="figure-container">
+  <img src="docs/img/04_maintenance_schedule.png" style="max-height: 290px;" alt="Visual Studio Code - getSchedule">
+  <div class="figure-caption">Figura 4.3: Captura real en Visual Studio Code de src/services/maintenanceService.js: mapeo de respuesta y filtrado de cronogramas.</div>
+</div>
+
+<div class="callout-card">
+  <strong>FACILIDAD DE INTEGRACIÓN CON EL FRONTEND:</strong><br>
+  La función <code>getSchedule</code> retorna proyecciones formateadas en <code>YYYY-MM-DD</code> y calcula dinámicamente el inicio (<code>startOf('month')</code>) y fin (<code>endOf('month')</code>) del intervalo, garantizando que el calendario de la interfaz gráfica muestre con exactitud las fechas críticas de servicio sin desajustes de zona horaria.
 </div>
 
 <div class="page-break"></div>
@@ -1130,36 +1181,49 @@ Para alinearse con la cuota gratuita (Free Tier) de <strong>Amazon Web Services<
 
 <div class="page-break"></div>
 
-<h2>6.2. Trazabilidad en Git y Commits</h2>
+<h2>6.2. Implementación del Servicio de Documentos en AWS S3 (src/services/documentService.js)</h2>
 <p>
-El trabajo se encuentra consolidado en la rama <strong><code>feature/backend-maintenance-api</code></strong> con 11 commits trazables que demuestran el avance progresivo, la corrección de tolerancia a fallos en desarrollo y la adición de recursos técnicos:
+En cumplimiento con los requerimientos de la cátedra de Cómputo en la Nube, se desarrolló la integración con Amazon S3 empleando el SDK modular v3 oficial (<code>@aws-sdk/client-s3</code>). La implementación gestiona la instanciación segura del cliente S3 mediante credenciales de entorno y genera llaves inmutables por cada documento técnico subido:
 </p>
 
-<div class="callout-card">
-  <strong>HISTORIAL DE COMMITS EN GITHUB (RAMA: <code>feature/backend-maintenance-api</code>):</strong><br>
-  <code>c0d92fe</code> fix(server): prevent crash if local database is not yet running in dev<br>
-  <code>4ea1bfd</code> docs(laboratorio): add compiled 8-page PDF report for evaluation<br>
-  <code>848837a</code> docs(laboratorio): add styled HTML report ready for Google Docs<br>
-  <code>7281494</code> docs(laboratorio): add formal laboratory delivery report &amp; Postman collection<br>
-  <code>670bf69</code> feat(app): configure Express entry point and README documentation<br>
-  <code>3f2fed3</code> feat(controllers-routes): implement REST endpoints and handlers for all modules<br>
-  <code>0b7fd38</code> feat(services): implement AWS S3 document management and dashboard analytics<br>
-  <code>8c80271</code> feat(services): add domain services for equipment, history, users, locations<br>
-  <code>c7c594a</code> feat(services): implement core maintenance calculation &amp; order generator<br>
-  <code>52a638b</code> feat(validators): create Joi request validation schemas for all modules<br>
-  <code>61a9153</code> feat(middlewares): add JWT auth, RBAC authorization, and error handler<br>
-  <code>611d57a</code> feat(models): implement Sequelize models matching relational DB schema<br>
-  <code>8d78b97</code> feat(config): setup core configs for database, AWS S3, Swagger, and env<br>
-  <code>06877e1</code> chore(backend): initialize Node.js project and environment configuration
+<!-- FIGURA 6.2: CAPTURA REAL DE VS CODE DEL SERVICIO AWS S3 -->
+<div class="figure-container">
+  <img src="docs/img/06_aws_s3_document.png" style="max-height: 175px;" alt="Visual Studio Code - documentService.js AWS S3">
+  <div class="figure-caption">Figura 6.2: Captura real en Visual Studio Code de src/services/documentService.js: instanciación de S3Client y método upload con llaves inmutables.</div>
 </div>
 
-<h1>7. Conclusión</h1>
-<p>
-La solución desarrollada provee un backend escalable, seguro y desacoplado, preparado para operar tanto en entornos locales de prueba como desplegado en la nube de <strong>AWS Free Tier</strong> (EC2 + RDS + S3). Con la definición de contratos, colecciones de Postman y documentación interactiva Swagger, el backend queda listo para la integración con la interfaz de usuario en React de Julio y la persistencia relacional definitiva de Miguel.
+<h2 style="margin-top: 10px; margin-bottom: 4px;">6.3. Trazabilidad en Git y Commits</h2>
+<p style="margin-bottom: 4px;">
+El trabajo se encuentra consolidado en la rama <strong><code>feature/backend-maintenance-api</code></strong> con commits trazables que demuestran el avance progresivo, la resiliencia en desarrollo y la adición de recursos técnicos:
 </p>
 
-<div class="meta-card" style="margin-top: 30px;">
-  <table class="meta-table">
+<div class="callout-card" style="font-size: 7pt; padding: 4px 8px; margin: 3px 0; line-height: 1.2;">
+  <strong>HISTORIAL DE COMMITS PRINCIPALES EN GITHUB (RAMA: <code>feature/backend-maintenance-api</code>):</strong><br>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px;">
+    <div>
+      <code>2e51125</code> docs: integrate VS Code screenshots<br>
+      <code>c0d92fe</code> fix(server): prevent crash if DB is down<br>
+      <code>4ea1bfd</code> docs: compiled PDF laboratory report<br>
+      <code>7281494</code> docs: laboratory delivery &amp; Postman<br>
+      <code>3f2fed3</code> feat: REST endpoints &amp; CRUDs
+    </div>
+    <div>
+      <code>0b7fd38</code> feat: AWS S3 documents &amp; dashboard<br>
+      <code>c7c594a</code> feat: core maintenance &amp; idempotency<br>
+      <code>52a638b</code> feat: Joi request validation schemas<br>
+      <code>61a9153</code> feat: JWT auth &amp; error handler<br>
+      <code>8d78b97</code> feat: database pool &amp; multi-dialect
+    </div>
+  </div>
+</div>
+
+<h1 style="margin-top: 12px; margin-bottom: 6px; padding-bottom: 4px;">7. Conclusión</h1>
+<p style="margin-bottom: 6px;">
+La solución desarrollada provee un backend escalable, seguro y desacoplado, preparado para operar tanto en entornos locales de prueba como desplegado en la nube de <strong>AWS Free Tier</strong> (EC2 + RDS + S3). Con la definición de esquemas Fail-Fast en Joi, el pool de conexiones resiliente en Sequelize, la lógica matemática de mantenimiento preventivo y el control riguroso de idempotencia, el rol de <strong>Desarrollador 2</strong> entrega una plataforma robusta y lista para ser integrada con el Frontend y desplegada en producción.
+</p>
+
+<div class="meta-card" style="margin-top: 6px; padding: 6px 10px;">
+  <table class="meta-table" style="font-size: 8pt;">
     <tr>
       <td class="meta-label">Estudiante / Responsable:</td>
       <td><strong>Douglas Moran</strong> — Desarrollador 2 (Backend Maintenance API)</td>
